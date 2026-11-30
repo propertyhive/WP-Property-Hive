@@ -93,6 +93,10 @@ if ( ! class_exists( 'PropertyHive' ) )
          *
          * Static so it can be used while the main PropertyHive instance is still being constructed.
          *
+         * Add-ons may load before Property Hive (e.g. 'propertyhive-shortlist' sorts before 'propertyhive'),
+         * so they should register on 'plugins_loaded' or later, guarded with
+         * method_exists( 'PropertyHive', 'register_instance' ).
+         *
          * @param object $object The instance to register.
          * @return object The same instance, to allow `return PropertyHive::register_instance( new PH_Example() );`
          */
