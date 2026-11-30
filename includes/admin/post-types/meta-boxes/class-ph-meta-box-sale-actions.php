@@ -82,6 +82,20 @@ jQuery(document).ready(function($)
 			return;
 		}
 
+		if ( this_href == '#action_panel_sale_revert_status' )
+		{
+			var data = {
+		        action:         'propertyhive_sale_revert_status',
+		        sale_id:    	<?php echo (int)$post->ID; ?>,
+		        security:       '<?php echo esc_js(wp_create_nonce( 'sale-actions' )); ?>',
+		    };
+			jQuery.post( '<?php echo esc_url(admin_url('admin-ajax.php')); ?>', data, function(response) 
+		    {
+		    	redraw_sale_actions();
+		    }, 'json');
+			return;
+		}
+
 		$('#propertyhive_sale_actions_meta_box').stop().fadeOut(300, function()
 		{
 			$(this_href).stop().fadeIn(300, function()
