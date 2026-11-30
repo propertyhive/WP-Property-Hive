@@ -313,4 +313,4 @@ if ( ! class_exists( 'PH_Admin_CPT_Key_Date' ) )
 	}
 }
 
-return new PH_Admin_CPT_Key_Date();
+return PropertyHive::register_instance( new PH_Admin_CPT_Key_Date() );

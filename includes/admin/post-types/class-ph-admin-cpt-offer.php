@@ -282,4 +282,4 @@ class PH_Admin_CPT_Offer extends PH_Admin_CPT {
 
 endif;
 
-return new PH_Admin_CPT_Offer();
+return PropertyHive::register_instance( new PH_Admin_CPT_Offer() );

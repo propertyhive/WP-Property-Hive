@@ -111,4 +111,4 @@ class PH_Search_Analytics
 	}
 }
 
-new PH_Search_Analytics();
+PropertyHive::register_instance( new PH_Search_Analytics() );

@@ -1872,4 +1872,4 @@ class PH_Additional_Fields {
     }
 }
 
-new PH_Additional_Fields();
+PropertyHive::register_instance( new PH_Additional_Fields() );

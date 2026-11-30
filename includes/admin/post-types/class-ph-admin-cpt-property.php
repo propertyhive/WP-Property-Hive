@@ -883,4 +883,4 @@ class PH_Admin_CPT_Property extends PH_Admin_CPT {
 
 endif;
 
-return new PH_Admin_CPT_Property();
+return PropertyHive::register_instance( new PH_Admin_CPT_Property() );

@@ -103,4 +103,4 @@ class PH_Settings_Demo_Data extends PH_Settings_Page {
 
 endif;
 
-return new PH_Settings_Demo_Data();
+return PropertyHive::register_instance( new PH_Settings_Demo_Data() );

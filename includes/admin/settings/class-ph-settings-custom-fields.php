@@ -3962,4 +3962,4 @@ class PH_Settings_Custom_Fields extends PH_Settings_Page {
 
 endif;
 
-return new PH_Settings_Custom_Fields();
+return PropertyHive::register_instance( new PH_Settings_Custom_Fields() );

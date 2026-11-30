@@ -60,4 +60,4 @@ class PH_Admin_Header_Stripes {
 
 }
 
-new PH_Admin_Header_Stripes();
+PropertyHive::register_instance( new PH_Admin_Header_Stripes() );

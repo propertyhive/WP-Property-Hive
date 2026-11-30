@@ -134,4 +134,4 @@ class PH_Admin_Dashboard {
 
 endif;
 
-return new PH_Admin_Dashboard();
+return PropertyHive::register_instance( new PH_Admin_Dashboard() );

@@ -86,4 +86,4 @@ class PH_Bricks_Builder {
 	}
 }
 
-new PH_Bricks_Builder();
+PropertyHive::register_instance( new PH_Bricks_Builder() );

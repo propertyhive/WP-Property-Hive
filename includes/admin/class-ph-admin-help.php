@@ -63,4 +63,4 @@ class PH_Admin_Help {
 
 endif;
 
-return new PH_Admin_Help();
+return PropertyHive::register_instance( new PH_Admin_Help() );

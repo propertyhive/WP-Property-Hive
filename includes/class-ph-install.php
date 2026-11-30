@@ -979,4 +979,4 @@ Should you need to cancel or amend this appraisal, please do not hesitate to con
 
 endif;
 
-return new PH_Install();
+return PropertyHive::register_instance( new PH_Install() );

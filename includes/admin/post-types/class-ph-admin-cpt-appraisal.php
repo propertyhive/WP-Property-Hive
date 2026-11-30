@@ -301,4 +301,4 @@ class PH_Admin_CPT_Appraisal extends PH_Admin_CPT {
 
 endif;
 
-return new PH_Admin_CPT_Appraisal();
+return PropertyHive::register_instance( new PH_Admin_CPT_Appraisal() );

@@ -281,4 +281,4 @@ if ( ! class_exists( 'PH_Admin_Profile', false ) ) :
 
 endif;
 
-return new PH_Admin_Profile();
+return PropertyHive::register_instance( new PH_Admin_Profile() );
