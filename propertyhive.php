@@ -378,14 +378,14 @@ if ( ! class_exists( 'PropertyHive' ) )
             include_once( 'includes/ph-pro-feature-functions.php' );        // Pro Features
             
             $this->query = PropertyHive::register_instance( new PH_Query() );
-            $this->email = PropertyHive::register_instance( new PH_Emails() );
-            $this->license = PropertyHive::register_instance( new PH_Licenses() );
+            $this->email = PropertyHive::register_instance( PH_Emails::instance() );
+            $this->license = PropertyHive::register_instance( PH_Licenses::instance() );
         }
 
         public function rest_api_includes()
         {
             include_once( 'includes/class-ph-rest-api.php' );
-            $this->rest_api = PropertyHive::register_instance( new PH_Rest_Api() );
+            $this->rest_api = PropertyHive::register_instance( PH_Rest_Api::instance() );
         }
     
         /**
