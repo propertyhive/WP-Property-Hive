@@ -408,4 +408,4 @@ class PH_Admin_CPT_Enquiry extends PH_Admin_CPT {
 
 endif;
 
-return new PH_Admin_CPT_Enquiry();
+return PropertyHive::register_instance( new PH_Admin_CPT_Enquiry() );

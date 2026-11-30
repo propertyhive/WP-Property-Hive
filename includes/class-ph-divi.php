@@ -81,4 +81,4 @@ class PH_Divi {
 	}
 }
 
-new PH_Divi();
+PropertyHive::register_instance( new PH_Divi() );

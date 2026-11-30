@@ -8622,4 +8622,4 @@ class PH_AJAX {
     }
 }
 
-new PH_AJAX();
+PropertyHive::register_instance( new PH_AJAX() );

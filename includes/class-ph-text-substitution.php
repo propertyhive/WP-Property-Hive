@@ -40,4 +40,4 @@ class PH_Text_Substitution {
     }
 }
 
-new PH_Text_Substitution();
+PropertyHive::register_instance( new PH_Text_Substitution() );

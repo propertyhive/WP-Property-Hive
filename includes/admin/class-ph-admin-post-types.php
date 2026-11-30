@@ -2083,4 +2083,4 @@ LEFT JOIN " . $wpdb->posts . " AS ph_applicant_filter_posts ON ph_applicant_filt
 
 endif;
 
-return new PH_Admin_Post_Types();
+return PropertyHive::register_instance( new PH_Admin_Post_Types() );

@@ -495,4 +495,4 @@ class PH_Admin_Assets {
 
 endif;
 
-return new PH_Admin_Assets();
+return PropertyHive::register_instance( new PH_Admin_Assets() );

@@ -85,7 +85,7 @@ class PH_Salient {
 	}
 }
 
-new PH_Salient();
+PropertyHive::register_instance( new PH_Salient() );
 
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Legacy public global helper ph_extract_font_style_from_salient_font_container; the established callable name is part of the plugin/extension API and must remain stable.
 function ph_extract_font_style_from_salient_font_container( $font_container = '' )

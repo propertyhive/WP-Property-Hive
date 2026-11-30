@@ -592,4 +592,4 @@ class PH_Admin_Menus {
 
 endif;
 
-return new PH_Admin_Menus();
+return PropertyHive::register_instance( new PH_Admin_Menus() );

@@ -223,4 +223,4 @@ class PH_Plugin_Updates {
 		return wp_kses_post( $upgrade_notice );
 	}
 }
-new PH_Plugin_Updates();
+PropertyHive::register_instance( new PH_Plugin_Updates() );

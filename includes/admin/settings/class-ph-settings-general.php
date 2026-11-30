@@ -1219,4 +1219,4 @@ class PH_Settings_General extends PH_Settings_Page {
 
 endif;
 
-return new PH_Settings_General();
+return PropertyHive::register_instance( new PH_Settings_General() );
