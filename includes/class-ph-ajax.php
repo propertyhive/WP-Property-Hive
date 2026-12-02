@@ -115,6 +115,7 @@ class PH_AJAX {
             'sale_exchanged' => false,
             'sale_completed' => false,
             'sale_fallen_through' => false,
+            'sale_revert_status' => false,
             'offer_declined' => false,
             'get_property_sales_meta_box' => false,
             'get_contact_sales_meta_box' => false,
@@ -7859,6 +7860,19 @@ class PH_AJAX {
                 >' . esc_html(__('Sale Fallen Through', 'propertyhive')) . '</a>';
         }
 
+        $revert_to_status = $this->get_sale_revert_to_status( $post_id, $status );
+        if ( $revert_to_status !== false )
+        {
+            $statuses = ph_get_sale_statuses();
+            $revert_to_label = isset( $statuses[$revert_to_status] ) ? $statuses[$revert_to_status] : ucwords( str_replace( '_', ' ', $revert_to_status ) );
+
+            $actions[] = '<a 
+                    href="#action_panel_sale_revert_status" 
+                    class="button sale-action"
+                    style="width:100%; margin-bottom:7px; text-align:center" 
+                >' . esc_html( sprintf( /* translators: %s: sale status to revert to */ __( 'Revert To %s', 'propertyhive' ), $revert_to_label ) ) . '</a>';
+        }
+
         $actions = apply_filters( 'propertyhive_admin_sale_actions', $actions, $post_id );
         $actions = apply_filters( 'propertyhive_admin_post_actions', $actions, $post_id );
 
@@ -7943,10 +7957,144 @@ class PH_AJAX {
         {
             update_post_meta( $post_id, '_status', 'fallen_through' );
 
+            // Remember the status prior to falling through so it can be reverted
+            update_post_meta( $post_id, '_status_before_fallen_through', $status );
+
             // Add note/comment to sale
             $comment = array(
                 'note_type' => 'action',
                 'action' => 'sale_fallen_through',
+            );
+
+            PH_Comments::insert_note( $post_id, $comment );
+
+            wp_send_json_success();
+        }
+
+        wp_send_json_error();
+    }
+
+    /**
+     * Work out which status a sale can be reverted to from its current status
+     *
+     * @param int $post_id
+     * @param string $status
+     * @return string|false
+     */
+    private function get_sale_revert_to_status( $post_id, $status )
+    {
+        $revert_to_status = false;
+
+        switch ( $status )
+        {
+            case 'exchanged':
+            {
+                $revert_to_status = 'current';
+                break;
+            }
+            case 'completed':
+            {
+                $revert_to_status = 'exchanged';
+                break;
+            }
+            case 'fallen_through':
+            {
+                $previous_status = get_post_meta( $post_id, '_status_before_fallen_through', TRUE );
+                if ( !in_array( $previous_status, array( 'current', 'exchanged' ), true ) )
+                {
+                    // Sales that fell through before the previous status was stored. Work it out from the action history
+                    $previous_status = $this->get_sale_status_before_fallen_through_from_notes( $post_id );
+                }
+                $revert_to_status = $previous_status;
+                break;
+            }
+        }
+
+        return apply_filters( 'propertyhive_sale_revert_to_status', $revert_to_status, $post_id, $status );
+    }
+
+    /**
+     * Determine the status a sale had before it fell through by replaying the action notes logged against it.
+     * Used for sales that fell through before '_status_before_fallen_through' was recorded.
+     *
+     * @param int $post_id
+     * @return string 'current' or 'exchanged'
+     */
+    private function get_sale_status_before_fallen_through_from_notes( $post_id )
+    {
+        $status_changes = array(
+            'sale_exchanged' => 'exchanged',
+            'sale_revert_current' => 'current',
+            'sale_revert_exchanged' => 'exchanged',
+        );
+
+        // Notes are hidden from comment queries outside of specific screens, so lift that whilst we look them up
+        $exclude_notes_priority = has_filter( 'comments_clauses', array( 'PH_Comments', 'exclude_note_comments' ) );
+        if ( $exclude_notes_priority !== false )
+        {
+            remove_filter( 'comments_clauses', array( 'PH_Comments', 'exclude_note_comments' ), $exclude_notes_priority );
+        }
+
+        $notes = get_comments( array(
+            'post_id' => (int)$post_id,
+            'type' => 'propertyhive_note',
+            'status' => 'approve',
+            'orderby' => array( 'comment_date_gmt' => 'ASC', 'comment_ID' => 'ASC' ),
+        ) );
+
+        if ( $exclude_notes_priority !== false )
+        {
+            add_filter( 'comments_clauses', array( 'PH_Comments', 'exclude_note_comments' ), $exclude_notes_priority, 1 );
+        }
+
+        $status = 'current';
+        $status_before_fallen_through = 'current';
+
+        foreach ( $notes as $note )
+        {
+            $comment_content = maybe_unserialize( $note->comment_content );
+
+            if ( !is_array( $comment_content ) || !isset( $comment_content['note_type'] ) || $comment_content['note_type'] != 'action' || !isset( $comment_content['action'] ) )
+            {
+                continue;
+            }
+
+            if ( $comment_content['action'] == 'sale_fallen_through' )
+            {
+                $status_before_fallen_through = $status;
+            }
+            elseif ( isset( $status_changes[$comment_content['action']] ) )
+            {
+                $status = $status_changes[$comment_content['action']];
+            }
+        }
+
+        return $status_before_fallen_through;
+    }
+
+    public function sale_revert_status()
+    {
+        check_ajax_referer( 'sale-actions', 'security' );
+
+        $post_id = $this->get_authorized_record_id( 'sale_id', 'sale' );
+
+        $status = get_post_meta( $post_id, '_status', TRUE );
+
+        $revert_to_status = $this->get_sale_revert_to_status( $post_id, $status );
+
+        if ( $revert_to_status !== false )
+        {
+            update_post_meta( $post_id, '_status', $revert_to_status );
+
+            if ( $status == 'fallen_through' )
+            {
+                delete_post_meta( $post_id, '_status_before_fallen_through' );
+            }
+
+            // Add note/comment to sale
+            $comment = array(
+                'note_type' => 'action',
+                'action' => 'sale_revert_' . $revert_to_status,
             );
 
             PH_Comments::insert_note( $post_id, $comment );
