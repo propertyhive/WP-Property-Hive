@@ -668,7 +668,7 @@ class PH_Licenses {
 			$data['theme']       = $theme;
 			$data['email']       = get_bloginfo( 'admin_email' );
 
-			$data['inactive_plugins'] = $inactive_plugins_data;
+			//$data['inactive_plugins'] = $inactive_plugins_data;
 
 			$data['locale']           = get_locale();
 
