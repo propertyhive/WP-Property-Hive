@@ -770,6 +770,14 @@ class PH_Licenses {
 		            }
 
 		            $destination = $portal[ $config['field'] ] ?? '';
+		            $destination_parts = wp_parse_url( $destination );
+
+		            if ( ! empty( $destination_parts['scheme'] ) && ! empty( $destination_parts['host'] ) ) {
+		                $destination = $destination_parts['scheme'] . '://' . $destination_parts['host'];
+		                if ( isset( $destination_parts['port'] ) ) {
+		                    $destination .= ':' . $destination_parts['port'];
+		                }
+		            }
 
 		            $formats[] = sprintf(
 		                '%s (%s)',
