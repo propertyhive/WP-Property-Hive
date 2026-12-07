@@ -126,50 +126,28 @@ class PH_Admin_Menus {
 					{
 						$callback = array( $this, substr($submenuitem[2], 3)  . '_page' );
 					}
-					elseif ( isset($wp_filter[sanitize_title(__( 'Property Hive', 'propertyhive' )) . '_page_' . $submenuitem[2]]) )
+					else
 					{
-						// get class name from callbacks then convert it to class name
-						// i.e. convert PH_Property_Import to PHPI()
-						$class_name = '';
-						$function_name = '';
-						if ( isset($wp_filter[sanitize_title(__( 'Property Hive', 'propertyhive' )) . '_page_' . $submenuitem[2]]->callbacks) )
+						// Re-use the callback the add-on already registered against its submenu page hook
+						// (e.g. property-hive_page_propertyhive_import_properties) so the new top-level
+						// page renders the same screen. Previously we guessed a helper function from the
+						// class name (e.g. PH_Property_Import_Admin => PHPIA()), which failed when the
+						// add-on's helper was named differently, leaving the page without a callback.
+						$hook_name = get_plugin_page_hookname( $submenuitem[2], 'propertyhive' );
+
+						if ( isset($wp_filter[$hook_name]) && isset($wp_filter[$hook_name]->callbacks) )
 						{
-							foreach ( $wp_filter[sanitize_title(__( 'Property Hive', 'propertyhive' )) . '_page_' . $submenuitem[2]]->callbacks as $priority => $filter_callbacks )
+							foreach ( $wp_filter[$hook_name]->callbacks as $priority => $filter_callbacks )
 							{
-								foreach ( $filter_callbacks as $oddkey => $filter_callback )
+								foreach ( $filter_callbacks as $filter_callback )
 								{
-									if ( isset($filter_callback['function']) && count($filter_callback['function']) >= 2 )
+									if ( isset($filter_callback['function']) && is_callable($filter_callback['function']) )
 									{
-										$class_name = get_class($filter_callback['function'][0]);
-										$explode_class_name = explode("_", $class_name);
-
-										$class_name_bits = array();
-										foreach ( $explode_class_name as $exploded_class_name_bit )
-										{
-											if ( $exploded_class_name_bit == 'PH' )
-											{
-												$class_name_bits[] = $exploded_class_name_bit;
-											}
-											else
-											{
-												$class_name_bits[] = strtoupper(substr($exploded_class_name_bit, 0, 1));
-											}
-										}
-
-										$class_name = implode("", $class_name_bits);
-										$function_name = $filter_callback['function'][1];
+										$callback = $filter_callback['function'];
+										break 2;
 									}
 								}
 							}
-						}
-
-						if ( class_exists($class_name) && $class_name != '' && $function_name != '' )
-						{
-							$callback = array( $class_name(), $function_name );
-						}
-						elseif ( function_exists($class_name) && $class_name != '' && $function_name != '' )
-						{
-							$callback = array( $class_name(), $function_name );
 						}
 					}
 
