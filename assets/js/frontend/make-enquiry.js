@@ -1,32 +1,48 @@
-var is_submitting = false;
-var form_obj;
 jQuery( function($){
 
-    // Enquiry form being submitted
+    // Keep each enquiry form independent, including while its CAPTCHA is pending.
     jQuery('body').on('submit', 'form[name=\'ph_property_enquiry\']', function()
     {
-        if ( !is_submitting )
+        var form_obj = jQuery(this);
+        if ( form_obj.data('ph-enquiry-submitting') )
         {
-            is_submitting = true;
-            form_obj = jQuery(this);
-            form_obj.removeClass('is-success').addClass('is-submitting').attr('aria-busy', 'true');
+            return false;
+        }
 
+        form_obj.data('ph-enquiry-submitting', true);
+        form_obj.removeClass('is-success').addClass('is-submitting').attr('aria-busy', 'true');
+        form_obj.find('#enquirySuccess, #enquiryError').stop(true, true).hide();
+        form_obj.find('#enquiryValidation').stop(true, true).hide().text(propertyhive_make_property_enquiry_params.default_validation_error_message);
+
+        // Restore only controls that this submission disabled.
+        var submit_controls = form_obj.find(':submit, input[type="image"]').filter(':enabled');
+        form_obj.data('ph-enquiry-submit-controls', submit_controls);
+        submit_controls.prop('disabled', true);
+
+        function submission_failed()
+        {
+            ph_finish_property_enquiry(form_obj);
+            form_obj.find('#enquiryError').fadeIn();
+        }
+
+        try
+        {
             if ( propertyhive_make_property_enquiry_params.captcha_service == 'recaptcha-v3' && typeof grecaptcha !== 'undefined' )
             {
-                grecaptcha.execute(propertyhive_make_property_enquiry_params.recaptcha_site_key, { action: 'submit' }).then(function(token) 
+                grecaptcha.execute(propertyhive_make_property_enquiry_params.recaptcha_site_key, { action: 'submit' }).then(function(token)
                 {
-                    jQuery('#g-recaptcha-response').val(token);
-                    ph_submit_property_enquiry(); // Submit form after getting the new token
-                }).catch(function() {
-                    is_submitting = false;
-                    form_obj.removeClass('is-submitting').attr('aria-busy', 'false');
-                    form_obj.find('#enquiryError').fadeIn();
-                });
+                    form_obj.find('[name="g-recaptcha-response"]').val(token);
+                    ph_submit_property_enquiry(form_obj);
+                }).catch(submission_failed);
             }
             else
             {
-                ph_submit_property_enquiry(); // If reCAPTCHA is undefined, still submit
+                ph_submit_property_enquiry(form_obj); // If reCAPTCHA is undefined, still submit
             }
+        }
+        catch (error)
+        {
+            submission_failed();
         }
 
         return false;
@@ -34,13 +50,21 @@ jQuery( function($){
 
 });
 
-function ph_submit_property_enquiry()
+function ph_finish_property_enquiry(form_obj)
+{
+    form_obj.removeData('ph-enquiry-submitting');
+    form_obj.removeClass('is-submitting').attr('aria-busy', 'false');
+    var submit_controls = form_obj.data('ph-enquiry-submit-controls');
+    if ( submit_controls )
+    {
+        submit_controls.prop('disabled', false);
+        form_obj.removeData('ph-enquiry-submit-controls');
+    }
+}
+
+function ph_submit_property_enquiry(form_obj)
 {
     var data = form_obj.serialize() + '&' + jQuery.param({ 'action': 'propertyhive_make_property_enquiry' });
-
-    form_obj.find('#enquirySuccess').hide();
-    form_obj.find('#enquiryValidation').hide().text(propertyhive_make_property_enquiry_params.default_validation_error_message);
-    form_obj.find('#enquiryError').hide();
 
     jQuery.post( propertyhive_make_property_enquiry_params.ajax_url, data, function(response) {
 
@@ -87,8 +111,7 @@ function ph_submit_property_enquiry()
     }).fail(function() {
         form_obj.find('#enquiryError').fadeIn();
     }).always(function() {
-        is_submitting = false;
-        form_obj.removeClass('is-submitting').attr('aria-busy', 'false');
+        ph_finish_property_enquiry(form_obj);
 
         if ( propertyhive_make_property_enquiry_params.captcha_service == 'recaptcha' )
         {
