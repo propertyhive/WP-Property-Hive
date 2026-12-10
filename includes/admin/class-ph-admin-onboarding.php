@@ -1120,7 +1120,7 @@ class PH_Admin_Onboarding {
 		$video_url       = apply_filters( 'propertyhive_onboarding_video_url', '' );
 		$departments     = ! empty( $state['departments'] ) && is_array( $state['departments'] ) ? $state['departments'] : array( 'residential-sales', 'residential-lettings' );
 		$usage           = ! empty( $state['usage'] ) && is_array( $state['usage'] ) ? $state['usage'] : array();
-		$usage_tracking  = 'yes' === get_option( 'propertyhive_data_sharing', 'yes' );
+		$usage_tracking  = 'yes' === get_option( 'propertyhive_data_sharing', 'no' );
 		$has_license_key     = ! empty( $state['has_license_key'] ) && 'yes' === $state['has_license_key'] ? 'yes' : 'no';
 		$license_key_type    = ! empty( $state['license_key_type'] ) && in_array( $state['license_key_type'], array( 'pro', 'old' ), true ) ? $state['license_key_type'] : 'pro';
 		$license_render_state = $this->get_license_render_state();

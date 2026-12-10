@@ -547,9 +547,72 @@ class PH_Licenses {
 		return $plugin_checksums;
 	}
 
+	/**
+	 * Check locally whether license verification is required without sending usage data.
+	 */
+	private function has_license_or_active_premium_add_on()
+	{
+		// Entered keys must be sent for validation, including new or expired keys.
+		if ( '' !== trim( (string) get_option( 'propertyhive_license_key', '' ) ) || '' !== trim( (string) get_option( 'propertyhive_pro_license_key', '' ) ) )
+		{
+			return true;
+		}
+
+		$active_plugins = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() )
+		{
+			$active_plugins = array_merge( $active_plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+
+		// Use the saved catalogue so checking consent cannot trigger a remote request.
+		$features = get_transient( 'propertyhive_features' );
+		if ( ! is_array( $features ) || empty( $features ) )
+		{
+			$features = get_option( 'propertyhive_last_known_features', array() );
+		}
+		$features = is_array( $features ) ? $features : array();
+
+		foreach ( $active_plugins as $plugin_path )
+		{
+			$plugin_path = wp_normalize_path( $plugin_path );
+			$plugin_slug = explode( '/', $plugin_path )[0];
+			if ( 0 !== strpos( $plugin_slug, 'propertyhive-' ) )
+			{
+				continue;
+			}
+
+			$free_feature = false;
+			foreach ( $features as $feature )
+			{
+				if ( is_array( $feature ) && isset( $feature['wordpress_plugin_file'], $feature['plans'] ) && is_array( $feature['plans'] ) && $plugin_path === wp_normalize_path( $feature['wordpress_plugin_file'] ) )
+				{
+					$free_feature = in_array( 'free', $feature['plans'], true );
+					break;
+				}
+			}
+
+			// Older add-ons may not appear in the current catalogue and still require verification.
+			if ( ! $free_feature )
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private function get_data_for_license_check()
 	{
 		global $wpdb;
+
+		$share_usage_data = 'yes' === get_option( 'propertyhive_data_sharing', 'no' );
+
+		$has_license_or_active_premium_add_on = $this->has_license_or_active_premium_add_on();
+
+		if ( ! $share_usage_data && ! $has_license_or_active_premium_add_on )
+		{
+			return array();
+		}
 
 		$license_type = $this->get_license_type();
 
@@ -558,21 +621,21 @@ class PH_Licenses {
 		$data['license_key'] = ( $license_type == 'old' ? get_option( 'propertyhive_license_key', '' ) : get_option( 'propertyhive_pro_license_key', '' ) );
 		$data['url']         = home_url();
 
-		/*
-		 * Integrity information is part of license validation and is therefore
-		 * collected independently of the optional usage/data-sharing setting.
-		 */
-		$plugin_integrity = array(
-			'schema_version' => 1,
-			'algorithm'      => 'sha256',
-			'plugins'        => $this->get_active_propertyhive_plugin_checksums(),
-		);
-
-		$plugin_integrity_json = wp_json_encode( $plugin_integrity );
-
-		if ( false !== $plugin_integrity_json ) 
+		// Integrity checks are required for licensed sites and active premium add-ons, regardless of usage consent.
+		if ( $has_license_or_active_premium_add_on )
 		{
-			$data['propertyhive_plugin_integrity'] = $plugin_integrity_json;
+			$plugin_integrity = array(
+				'schema_version' => 1,
+				'algorithm'      => 'sha256',
+				'plugins'        => $this->get_active_propertyhive_plugin_checksums(),
+			);
+
+			$plugin_integrity_json = wp_json_encode( $plugin_integrity );
+
+			if ( false !== $plugin_integrity_json )
+			{
+				$data['propertyhive_plugin_integrity'] = $plugin_integrity_json;
+			}
 		}
 
 		// Historical add-on entitlements are license-verification data, not optional usage telemetry.
@@ -612,17 +675,23 @@ class PH_Licenses {
 			}
 		}
 
-		$share_usage_data = get_option( 'propertyhive_data_sharing' ) != 'no';
-
 		$plugins        = get_plugins(); // Fetch all plugins with details
-		$active_plugins = get_option('active_plugins', array());
+		$active_plugins = (array) get_option('active_plugins', array());
+		if ( is_multisite() )
+		{
+			$active_plugins = array_merge( $active_plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
 
 		$active_plugins_data = [];
-		$inactive_plugins_data = [];
 
-		// Loop through plugins to separate active and inactive along with version
+		// Loop through active plugins along with version
 		foreach ($plugins as $plugin_path => $plugin_data) 
 		{
+		    if ( ! in_array( $plugin_path, $active_plugins ) )
+		    {
+		        continue;
+		    }
+
 		    $plugin_slug = explode( '/', wp_normalize_path( $plugin_path ) )[0];
 		    if ( ! $share_usage_data && 'propertyhive' !== $plugin_slug && 0 !== strpos( $plugin_slug, 'propertyhive-' ) ) {
 		        continue;
@@ -634,21 +703,73 @@ class PH_Licenses {
 		        'path'    => $plugin_path,
 		    ];
 
-		    if (in_array($plugin_path, $active_plugins)) 
-		    {
-		        $active_plugins_data[] = $plugin_info;
-		    }
-		    else
-		    {
-		        $inactive_plugins_data[] = $plugin_info;
-		    }
+		    $active_plugins_data[] = $plugin_info;
 		}
 
 		$data['active_plugins']   = $active_plugins_data;
 
+		$data['install_date'] = get_option('propertyhive_install_timestamp', '');
+		if ( $data['install_date'] != '' && $data['install_date'] != 0 )
+		{
+			$data['install_date'] = gmdate("jS F Y", $data['install_date']);
+		}
+
+		// Only report imports while the Property Import add-on is active, including network activation.
+		if ( in_array( 'propertyhive-property-import/propertyhive-property-import.php', $active_plugins, true ) )
+		{
+			// Import info
+			$property_import = get_option( 'propertyhive_property_import', array() );
+			if ( !is_array($property_import) )
+			{
+				$property_import = array();
+			}
+			$formats = array();
+			$reapit_customer_codes = array();
+				foreach ( $property_import as $import_id => $options )
+				{
+					if ( is_array($options) && isset($options['running']) && $options['running'] == '1' )
+					{
+						if ( isset($options['format']) && $options['format'] == 'xml' )
+						{
+							$options['format'] .= ' (' . esc_url( isset($options['xml_url']) && is_string($options['xml_url']) ? $options['xml_url'] : '' ) . ')';
+						}
+						elseif ( isset($options['format']) && $options['format'] == 'csv' )
+						{
+							$options['format'] .= ' (' . esc_url( isset($options['csv_url']) && is_string($options['csv_url']) ? $options['csv_url'] : '' ) . ')';
+						}
+						elseif ( isset($options['format']) && $options['format'] == 'json_reapit_foundations' )
+					{
+						if ( isset( $options['customer_id'] ) && is_string( $options['customer_id'] ) )
+						{
+							$customer_code = trim( $options['customer_id'] );
+
+							if ( $customer_code !== '' )
+							{
+								$reapit_customer_codes[] = $customer_code;
+							}
+						}
+					}
+						elseif (
+							isset($options['format']) &&
+							$options['format'] == 'rtdf' &&
+							get_option( 'propertyhive_rtdf_crm', '' )  != ''
+						)
+						{
+							$options['format'] .= ' (' . get_option( 'propertyhive_rtdf_crm', '' ) . ')';
+						}
+						$formats[] = $options['format'];
+					}
+			}
+			$data['property_import_formats'] = $formats;
+
+			$data['reapit_customer_codes'] = array_values(
+				array_unique( $reapit_customer_codes )
+			);
+		}
+
 		if ( $share_usage_data )
 		{
-			// Not opted-out
+			// Explicitly opted-in
 
 			// Retrieve current theme info
 			$theme_data = wp_get_theme();
@@ -658,68 +779,11 @@ class PH_Licenses {
 			$data['wp_version']  = get_bloginfo( 'version' );
 			$data['server']      = isset( $_SERVER['SERVER_SOFTWARE'] ) && is_string( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '';
 
-			$data['install_date'] = get_option('propertyhive_install_timestamp', '');
-			if ( $data['install_date'] != '' && $data['install_date'] != 0 )
-			{
-				$data['install_date'] = gmdate("jS F Y", $data['install_date']);
-			}
-
 			$data['multisite']   = is_multisite();
 			$data['theme']       = $theme;
 			$data['email']       = get_bloginfo( 'admin_email' );
 
-			//$data['inactive_plugins'] = $inactive_plugins_data;
-
 			$data['locale']           = get_locale();
-
-			// Import info
-			$property_import = get_option( 'propertyhive_property_import', array() );
-			if ( !is_array($property_import) )
-			{
-				$property_import = array();
-			}
-			$formats = array();
-			$reapit_customer_codes = array();
-            foreach ( $property_import as $import_id => $options )
-            {
-            	if ( is_array($options) && isset($options['running']) && $options['running'] == '1' )
-            	{
-            		if ( isset($options['format']) && $options['format'] == 'xml' )
-            		{
-            			$options['format'] .= ' (' . esc_url( isset($options['xml_url']) && is_string($options['xml_url']) ? $options['xml_url'] : '' ) . ')';
-            		}
-            		elseif ( isset($options['format']) && $options['format'] == 'csv' )
-            		{
-            			$options['format'] .= ' (' . esc_url( isset($options['csv_url']) && is_string($options['csv_url']) ? $options['csv_url'] : '' ) . ')';
-            		}
-            		elseif ( isset($options['format']) && $options['format'] == 'json_reapit_foundations' )
-					{
-					    if ( isset( $options['customer_id'] ) && is_string( $options['customer_id'] ) )
-					    {
-					        $customer_code = trim( $options['customer_id'] );
-
-					        if ( $customer_code !== '' )
-					        {
-					            $reapit_customer_codes[] = $customer_code;
-					        }
-					    }
-					}
-            		elseif ( 
-            			isset($options['format']) && 
-            			$options['format'] == 'rtdf' &&
-            			get_option( 'propertyhive_rtdf_crm', '' )  != ''
-            		)
-            		{
-            			$options['format'] .= ' (' . get_option( 'propertyhive_rtdf_crm', '' ) . ')';
-            		}
-            		$formats[] = $options['format'];
-            	}
-			}
-			$data['property_import_formats'] = $formats;
-			
-			$data['reapit_customer_codes'] = array_values(
-			    array_unique( $reapit_customer_codes )
-			);
 
 			// Exports
 			$formats = array();
@@ -933,12 +997,17 @@ class PH_Licenses {
 			return false;
 		}
 
+		$data = $this->get_data_for_license_check();
+
+		if ( empty( $data ) )
+		{
+			return false;
+		}
+
 		update_option( 'propertyhive_last_license_check', time() );
 
 		// Retain last-known license details during outages; replace them only with a valid HTTPS response.
 		update_option( 'propertyhive_license_key_error', '', 'no' );
-
-		$data = $this->get_data_for_license_check();
 
 		$request = wp_remote_post( 'https://license.wp-property-hive.com/check-license.php', array(
 			'method'      => 'POST',
