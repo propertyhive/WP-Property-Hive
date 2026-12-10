@@ -2576,166 +2576,41 @@ class PH_AJAX {
         }
         else
         {
-            // Get recipient email address
-            $to = '';
-            
-            // Try and get office's email address first, else fallback to admin email
-            $office_id = get_post_meta((int)$property_ids[0], '_office_id', TRUE);
-            if ( $office_id != '' )
-            {
-                if ( get_post_type( $office_id ) == 'office' )
-                {
-                    $property_department = get_post_meta((int)$property_ids[0], '_department', TRUE);
-                    
-                    $fields_to_check = array();
-                    switch ( $property_department )
-                    {
-                        case "residential-sales":
-                        {
-                            $fields_to_check[] = '_office_email_address_sales';
-                            $fields_to_check[] = '_office_email_address_lettings';
-                            $fields_to_check[] = '_office_email_address_commercial';
-                            break;
-                        }
-                        case "residential-lettings":
-                        {
-                            $fields_to_check[] = '_office_email_address_lettings';
-                            $fields_to_check[] = '_office_email_address_sales';
-                            $fields_to_check[] = '_office_email_address_commercial';
-                            break;
-                        }
-                        case "commercial":
-                        {
-                            $fields_to_check[] = '_office_email_address_commercial';
-                            $fields_to_check[] = '_office_email_address_lettings';
-                            $fields_to_check[] = '_office_email_address_sales';
-                            break;
-                        }
-                        default:
-                        {
-                            $fields_to_check[] = '_office_email_address_' . str_replace("residential-", "", $property_department);
-                            $fields_to_check[] = '_office_email_address_sales';
-                            $fields_to_check[] = '_office_email_address_lettings';
-                            $fields_to_check[] = '_office_email_address_commercial';
-                            break;
-                        }
-                    }
-                    
-                    foreach ( $fields_to_check as $field_to_check )
-                    {
-                        $to = get_post_meta($office_id, $field_to_check, TRUE);
-                        if ( $to != '' )
-                        {
-                            break;
-                        }
-                    }
-                }
-            }
-            if ( $to == '' )
-            {
-                $to = get_option( 'admin_email' );
-            }
-
-            if ( count($property_ids) == 1 )
-            {
-                $subject = __( 'New Property Enquiry', 'propertyhive' ) . ': ' . get_the_title( (int)$property_ids[0] );
-            }
-            else
-            {
-                $subject = __( 'Multiple Property Enquiry', 'propertyhive' ) . ': ' . count($property_ids) . ' Properties';
-            }
-            $message = __( "You have received a property enquiry via your website. Please find details of the enquiry below", 'propertyhive' ) . "\n\n";
-            
-            $message = apply_filters( 'propertyhive_property_enquiry_pre_body', $message, $property_ids );
-
-            $message .= ( count($property_ids) > 1 ? __( 'Properties', 'propertyhive' ) : __( 'Property', 'propertyhive' ) ) . ":\n";
-            foreach ( $property_ids as $property_id )
-            {
-                $property = new PH_Property((int)$property_id);
-                $message .= apply_filters( 'propertyhive_property_enquiry_property_output', $property->get_formatted_full_address() . "\n" . html_entity_decode(wp_strip_all_tags($property->get_formatted_price())) . "\n" . get_permalink( (int)$property_id ), (int)$property_id ) . "\n\n";
-            }
+            $office_id = get_post_meta( (int)$property_ids[0], '_office_id', TRUE );
+            $department = get_post_meta( (int)$property_ids[0], '_department', TRUE );
+            $to = PH()->email->get_enquiry_alert_recipient( $office_id, $department );
 
             unset($form_controls['action']);
-            unset($form_controls['property_id']); // Unset so the field doesn't get shown in the enquiry details
-            
-            $form_controls = apply_filters( 'propertyhive_property_enquiry_body_form_fields', $form_controls );
+            unset($form_controls['property_id']);
 
-            foreach ($form_controls as $key => $control)
+            // Use only the sanitised, unslashed values authorised by enquiry validation.
+            $fields = array();
+            foreach ( $enquiry_data as $key => $value )
             {
-                if ( isset($control['type']) && in_array($control['type'], array('html', 'recaptcha', 'recaptcha-v3', 'hCaptcha', 'turnstile')) ) { continue; }
-
-                $label = ( isset($control['label']) ) ? $control['label'] : $key;
-                $label = ( isset($control['email_label']) ) ? $control['email_label'] : $label;
-                // Email-only filters cannot authorise additional submitted fields.
-                if ( ! array_key_exists( $key, $enquiry_data ) ) { continue; }
-                $value = is_array( $enquiry_data[$key] ) ? implode( ', ', $enquiry_data[$key] ) : $enquiry_data[$key];
-
-                $message .= wp_strip_all_tags($label) . ": " . wp_strip_all_tags($value) . "\n";
+                $fields[$key] = is_array($value) ? implode( ', ', $value ) : $value;
             }
+            $name = isset($enquiry_data['name']) ? $enquiry_data['name'] : '';
+            $email_address = isset($enquiry_data['email_address']) ? $enquiry_data['email_address'] : '';
 
-            if ( 
-                apply_filters('propertyhive_enquiry_email_show_manage_link', true) &&
+            $manage_url = '';
+            if (
                 count($property_ids) == 1 &&
                 get_option( 'propertyhive_module_disabled_enquiries', '' ) != 'yes' &&
                 get_option( 'propertyhive_store_property_enquiries', 'yes' ) == 'yes'
             )
             {
                 $post_type_object = get_post_type_object( 'property' );
-                $property_enquiries_url = admin_url( sprintf( $post_type_object->_edit_link . '&action=edit', (int)$property_ids[0] ) ) . '#propertyhive-property-enquiries';
-                $message .= "\n" . __( "To manage this enquiry please visit the following URL", 'propertyhive' ) . ':' . "\n\n";
-                $message .= $property_enquiries_url;
+                $manage_url = admin_url( sprintf( $post_type_object->_edit_link . '&action=edit', (int)$property_ids[0] ) ) . '#propertyhive-property-enquiries';
             }
 
-            $message = apply_filters( 'propertyhive_property_enquiry_post_body', $message, $property_ids );
-            
-            $from_email_address = get_option('propertyhive_email_from_address', '');
-            if ( $from_email_address == '' )
-            {
-                $from_email_address = get_option('admin_email');
-            }
-            if ( $from_email_address == '' )
-            {
-                // Should never get here
-                $from_email_address = isset( $enquiry_data['email_address'] ) ? $enquiry_data['email_address'] : '';
-            }
+            $email = PH()->email->get_enquiry_alert_email(
+                $property_ids, $name, $email_address, $fields, $form_controls, $to,
+                __( "You have received a property enquiry via your website. Please find details of the enquiry below", 'propertyhive' ),
+                $manage_url
+            );
+            $to = $email['to'];
+            $sent = PH()->email->send_enquiry_alert( $email, $enquiry_data );
 
-            $headers = array();
-            $name = isset( $enquiry_data['name'] ) ? $enquiry_data['name'] : '';
-
-            $name = str_replace( array( "\r", "\n" ), '', $name );
-
-            $from_email_address = sanitize_email( $from_email_address );
-
-            if ( $name !== '' ) 
-            {
-                $headers[] = sprintf( 'From: %s <%s>', $name, $from_email_address );
-            }
-            else
-            {
-                $headers[] = sprintf( 'From: <%s>', $from_email_address );
-            }
-
-            if ( isset($enquiry_data['email_address']) ) 
-            {
-                $reply_to = $enquiry_data['email_address'];
-
-                if ( is_email($reply_to) ) 
-                {
-                    $headers[] = 'Reply-To: ' . $reply_to;
-                }
-            }
-
-            $to = apply_filters( 'propertyhive_property_enquiry_to', $to, $property_ids );
-            $subject = apply_filters( 'propertyhive_property_enquiry_subject', $subject, $property_ids );
-            $headers = apply_filters( 'propertyhive_property_enquiry_headers', $headers, $property_ids );
-            $message = apply_filters( 'propertyhive_property_enquiry_body', $message, $property_ids );
-            
-            do_action( 'propertyhive_before_property_enquiry_sent', $enquiry_data );
-
-            $sent = wp_mail( $to, $subject, $message, $headers );
-
-            do_action( 'propertyhive_after_property_enquiry_sent', $enquiry_data );
-            
             if ( ! $sent )
             {
                 $return['success'] = false;
