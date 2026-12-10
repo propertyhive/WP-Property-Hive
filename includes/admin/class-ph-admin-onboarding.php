@@ -1433,7 +1433,7 @@ class PH_Admin_Onboarding {
 							<input type="checkbox" name="usage_tracking" value="yes" data-usage-tracking <?php checked( $usage_tracking ); ?>>
 							<span class="ph-onboarding__tracking-copy">
 								<strong><?php esc_html_e( 'Help improve Property Hive', 'propertyhive' ); ?></strong>
-								<small><?php esc_html_e( 'Share non-sensitive setup and feature usage data to help us improve Property Hive. We don\'t collect personal, contact or property details.', 'propertyhive' ); ?></small>
+								<small><?php esc_html_e( 'Share optional usage data with Property Hive to help improve the plugin, including your website URL, administrator email address, active plugins, system information, integration details and usage statistics. Consent is withdrawable at any time by unticking this box and saving. Limited data for licence verification may still be sent when a licence key is entered or a premium add-on is active.', 'propertyhive' ); ?></small>
 							</span>
 						</label>
 					</div>

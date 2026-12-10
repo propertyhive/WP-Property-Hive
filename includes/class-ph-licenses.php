@@ -1023,8 +1023,8 @@ class PH_Licenses {
 
 		if ( $previous_data_sharing !== ( 'yes' === get_option( 'propertyhive_data_sharing', 'no' ) ) )
 		{
-			// Force the timing only; the new consent value still controls every payload field.
-			$this->ph_check_licenses( true );
+			// Send the new consent state once, including a minimal notification when free sites opt out.
+			$this->ph_check_licenses( true, false, true );
 		}
 	}
 
@@ -1037,7 +1037,7 @@ class PH_Licenses {
 	}
 
 	/** Automated check for licenses. */
-	public function ph_check_licenses( $force_check = false, $license_changed = false )
+	public function ph_check_licenses( $force_check = false, $license_changed = false, $data_sharing_changed = false )
 	{
 		// Do a maximum of once per week
 		$last_send = get_option( 'propertyhive_last_license_check', '' );
@@ -1047,8 +1047,8 @@ class PH_Licenses {
 
 		$data = $this->get_data_for_license_check();
 
-		// Notify the service once when the last key is removed, even if optional sharing is disabled.
-		if ( $license_changed && empty( $data ) )
+		// Notify the service once when the last key is removed or optional sharing is withdrawn.
+		if ( ( $license_changed || $data_sharing_changed ) && empty( $data ) )
 		{
 			$license_type = $this->get_license_type();
 			$data = array(
@@ -1062,6 +1062,11 @@ class PH_Licenses {
 		if ( empty( $data ) )
 		{
 			return false;
+		}
+
+		if ( $data_sharing_changed )
+		{
+			$data['data_sharing'] = 'yes' === get_option( 'propertyhive_data_sharing', 'no' ) ? 'yes' : 'no';
 		}
 
 		update_option( 'propertyhive_last_license_check', time() );
@@ -1091,8 +1096,8 @@ class PH_Licenses {
 			return false;
 		}
 
-		// A removal notification must not restore the legacy details just cleared by the administrator.
-		if ( $license_changed && '' === (string) $data['license_key'] )
+		// A notification without a key must not restore legacy license details.
+		if ( ( $license_changed || $data_sharing_changed ) && '' === (string) $data['license_key'] )
 		{
 			return true;
 		}

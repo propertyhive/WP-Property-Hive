@@ -1006,7 +1006,7 @@ body.propertyhive-onboarding-screen #wpbody-content > .updated {
 	}
 }
 
-@media (max-height: 780px) {
+@media (max-height: 880px) {
 	.ph-onboarding__intro-visual {
 		display: none;
 	}

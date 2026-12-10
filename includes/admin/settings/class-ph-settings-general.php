@@ -875,7 +875,7 @@ class PH_Settings_General extends PH_Settings_Page {
                 'id'      => 'propertyhive_data_sharing',
                 'type'    => 'checkbox',
                 'value'   => get_option( 'propertyhive_data_sharing', 'no' ),
-                'desc'  => __( 'Help improve Property Hive by periodically sending us non-sensitive plugin data. Tick this option to opt-in. <a href="https://docs.wp-property-hive.com/user-guide/share-usage-data/" target="_blank">Learn more</a>', 'propertyhive' )
+                'desc'  => __( 'Share optional usage data with Property Hive to help improve the plugin, including your website URL, administrator email address, active plugins, system information, integration details and usage statistics. Consent is withdrawable at any time by unticking this box and saving. Limited data for licence verification may still be sent when a licence key is entered or a premium add-on is active. <a href="https://docs.wp-property-hive.com/user-guide/share-usage-data/" target="_blank">Learn more</a>', 'propertyhive' )
             ),
 
             array( 'type' => 'sectionend', 'id' => 'stat_tracking_options'),
