@@ -22,6 +22,9 @@ class PH_Licenses {
 
 	private $pro_license_status = array();
 
+	/** @var bool|null Usage-sharing state before the first change in this request. */
+	private $previous_data_sharing = null;
+
     /** @var array|null Feature catalogue for entitlement checks in this request. */
     private $entitlement_features = null;
 
@@ -65,6 +68,8 @@ class PH_Licenses {
 	 */
 	public function __construct() {
 		add_action( 'propertyhive_check_licenses', array( $this, 'ph_check_licenses' ) );
+		add_action( 'update_option_propertyhive_data_sharing', array( $this, 'ph_data_sharing_updated' ), 10, 2 );
+		add_action( 'add_option_propertyhive_data_sharing', array( $this, 'ph_data_sharing_added' ), 10, 2 );
 		add_filter( 'propertyhive_add_on_can_be_used', array( $this, 'ph_check_add_on_can_be_used' ), 10, 2 );
 		add_filter( 'propertyhive_add_on_can_be_updated', array( $this, 'ph_check_add_on_can_be_updated' ), 10, 2 );
 
@@ -985,11 +990,54 @@ class PH_Licenses {
 		return $data;
 	}
 
+	/** Report a change in consent after all settings in this request have been saved. */
+	public function ph_data_sharing_updated( $old_value, $value )
+	{
+		if ( ( 'yes' === $old_value ) === ( 'yes' === $value ) )
+		{
+			return;
+		}
+
+		if ( null === $this->previous_data_sharing )
+		{
+			$this->previous_data_sharing = 'yes' === $old_value;
+			add_action( 'shutdown', array( $this, 'ph_report_data_sharing_change' ) );
+		}
+	}
+
+	/** A missing option is opted-out, so only an initial opt-in needs a report. */
+	public function ph_data_sharing_added( $option, $value )
+	{
+		$this->ph_data_sharing_updated( 'no', $value );
+	}
+
+	public function ph_report_data_sharing_change()
+	{
+		if ( null === $this->previous_data_sharing )
+		{
+			return;
+		}
+
+		$previous_data_sharing = $this->previous_data_sharing;
+		$this->previous_data_sharing = null;
+
+		if ( $previous_data_sharing !== ( 'yes' === get_option( 'propertyhive_data_sharing', 'no' ) ) )
+		{
+			// Force the timing only; the new consent value still controls every payload field.
+			$this->ph_check_licenses( true );
+		}
+	}
+
 	/**
-	 * Automated check for licenses
-	 *
+	 * Report the final saved license state immediately after a deliberate license change.
 	 */
-	public function ph_check_licenses( $force_check = false )
+	public function ph_report_license_change()
+	{
+		return $this->ph_check_licenses( true, true );
+	}
+
+	/** Automated check for licenses. */
+	public function ph_check_licenses( $force_check = false, $license_changed = false )
 	{
 		// Do a maximum of once per week
 		$last_send = get_option( 'propertyhive_last_license_check', '' );
@@ -998,6 +1046,18 @@ class PH_Licenses {
 		}
 
 		$data = $this->get_data_for_license_check();
+
+		// Notify the service once when the last key is removed, even if optional sharing is disabled.
+		if ( $license_changed && empty( $data ) )
+		{
+			$license_type = $this->get_license_type();
+			$data = array(
+				'license_key_type' => $license_type,
+				'license_key' => ( $license_type == 'old' ? get_option( 'propertyhive_license_key', '' ) : get_option( 'propertyhive_pro_license_key', '' ) ),
+				'url' => home_url(),
+				'ph_version' => PH_VERSION,
+			);
+		}
 
 		if ( empty( $data ) )
 		{
@@ -1029,6 +1089,12 @@ class PH_Licenses {
 		{
 			update_option( 'propertyhive_license_key_error', __( 'The license service returned an invalid response.', 'propertyhive' ) . ' ' . wp_remote_retrieve_response_code( $request ), 'no' );
 			return false;
+		}
+
+		// A removal notification must not restore the legacy details just cleared by the administrator.
+		if ( $license_changed && '' === (string) $data['license_key'] )
+		{
+			return true;
 		}
 
 		$body = @unserialize($request['body'], ['allowed_classes' => false]);

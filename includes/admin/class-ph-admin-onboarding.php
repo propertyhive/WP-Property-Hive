@@ -386,6 +386,9 @@ class PH_Admin_Onboarding {
 
 		if ( empty( $result['activated'] ) ) {
 			$this->restore_license_state( $snapshot );
+		} elseif ( 'pro' === $license_key_type ) {
+			// Legacy activation already reports during validation; Pro reports only after final confirmation.
+			PH()->license->ph_report_license_change();
 		}
 
 		self::update_state(

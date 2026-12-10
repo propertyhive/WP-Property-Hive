@@ -250,6 +250,7 @@ class PH_Settings_Licenses extends PH_Settings_Page {
         }
         $license_key = isset( $_POST['propertyhive_pro_license_key'] ) ? ph_clean( wp_unslash( $_POST['propertyhive_pro_license_key'] ) ) : '';
         $legacy_key = isset( $_POST['propertyhive_license_key'] ) ? ph_clean( wp_unslash( $_POST['propertyhive_license_key'] ) ) : '';
+        $saved_license_type = (string) get_option( 'propertyhive_license_type', '' );
         $saved_pro_key = (string) get_option( 'propertyhive_pro_license_key', '' );
         $saved_legacy_key = (string) get_option( 'propertyhive_license_key', '' );
         $action_field = 'pro' === $license_type ? 'pro_license_key_action' : 'legacy_license_key_action';
@@ -336,6 +337,17 @@ class PH_Settings_Licenses extends PH_Settings_Page {
                 }
             }
             PH()->license->ph_check_licenses( true );
+        }
+
+        // Legacy activation already reports above. Report Pro operations and legacy removal after all saves.
+        if (
+            ( 'old' === $license_type && 'remove' === $action ) ||
+            ( 'pro' === $license_type && (
+                in_array( $action, array( 'activate', 'deactivate' ), true ) ||
+                ( $saved_license_type !== (string) get_option( 'propertyhive_license_type', '' ) && ( '' !== $saved_pro_key || '' !== $saved_legacy_key ) )
+            ) )
+        ) {
+            PH()->license->ph_report_license_change();
         }
     }
 
