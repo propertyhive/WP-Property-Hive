@@ -76,7 +76,61 @@ if ( ! class_exists( 'PropertyHive' ) )
          * @var PH_Countries
          */
         public $countries = null;
-        
+
+        /**
+         * Registry of class instances created by Property Hive, keyed by lowercase class name.
+         *
+         * Allows third parties to retrieve the object used when hooking methods so that they
+         * can be unhooked or re-prioritised, e.g.
+         * remove_action( 'propertyhive_property_meta_list_end', array( ph_get_instance( 'PH_Additional_Fields' ), 'display_custom_fields_on_website' ) );
+         *
+         * @var array
+         */
+        protected static $_instances = array();
+
+        /**
+         * Store an instance of a class in the registry so it can be retrieved later.
+         *
+         * Static so it can be used while the main PropertyHive instance is still being constructed.
+         *
+         * Add-ons may load before Property Hive (e.g. 'propertyhive-shortlist' sorts before 'propertyhive'),
+         * so they should register on 'plugins_loaded' or later, guarded with
+         * method_exists( 'PropertyHive', 'register_instance' ).
+         *
+         * @param object $object The instance to register.
+         * @return object The same instance, to allow `return PropertyHive::register_instance( new PH_Example() );`
+         */
+        public static function register_instance( $object )
+        {
+            if ( is_object( $object ) )
+            {
+                self::$_instances[ strtolower( get_class( $object ) ) ] = $object;
+            }
+            return $object;
+        }
+
+        /**
+         * Retrieve a previously registered class instance.
+         *
+         * @param string $class_name e.g. 'PH_Additional_Fields'.
+         * @return object|null The instance, or null if none has been registered.
+         */
+        public static function get_registered_instance( $class_name )
+        {
+            $class_name = strtolower( ltrim( (string) $class_name, '\\' ) );
+            return isset( self::$_instances[ $class_name ] ) ? self::$_instances[ $class_name ] : null;
+        }
+
+        /**
+         * Retrieve all registered class instances, keyed by lowercase class name.
+         *
+         * @return array
+         */
+        public static function get_registered_instances()
+        {
+            return self::$_instances;
+        }
+
         /**
          * Main PropertyHive Instance
          *
@@ -327,15 +381,15 @@ if ( ! class_exists( 'PropertyHive' ) )
 
             include_once( 'includes/ph-pro-feature-functions.php' );        // Pro Features
             
-            $this->query = new PH_Query();
-            $this->email = new PH_Emails();
-            $this->license = new PH_Licenses();
+            $this->query = PropertyHive::register_instance( new PH_Query() );
+            $this->email = PropertyHive::register_instance( PH_Emails::instance() );
+            $this->license = PropertyHive::register_instance( PH_Licenses::instance() );
         }
 
         public function rest_api_includes()
         {
             include_once( 'includes/class-ph-rest-api.php' );
-            $this->rest_api = new PH_Rest_Api();
+            $this->rest_api = PropertyHive::register_instance( PH_Rest_Api::instance() );
         }
     
         /**
@@ -554,7 +608,7 @@ if ( ! class_exists( 'PropertyHive' ) )
     
             // Load class instances
             //$this->product_factory = new PH_Product_Factory();     // Product Factory to create new product instances
-            $this->countries       = new PH_Countries();            // Countries class
+            $this->countries       = PropertyHive::register_instance( new PH_Countries() );            // Countries class
             //$this->integrations    = new PH_Integrations();     // Integrations class
            // $this->session         = new $session_class();
     
@@ -713,6 +767,29 @@ if ( ! class_exists( 'PropertyHive' ) )
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Legacy public global helper PH; the established callable name is part of the plugin/extension API and must remain stable.
 function PH() {
     return PropertyHive::instance();
+}
+
+/**
+ * Returns the instance of a Property Hive class that was created by the plugin (or by an add-on
+ * that registered itself via PropertyHive::register_instance()).
+ *
+ * Useful for unhooking or re-prioritising methods that were hooked using $this, e.g.
+ *
+ *     add_action( 'init', function() {
+ *         remove_action( 'propertyhive_property_meta_list_end', array( ph_get_instance( 'PH_Additional_Fields' ), 'display_custom_fields_on_website' ) );
+ *     } );
+ *
+ * Instances are registered as Property Hive loads its classes, so call this on 'plugins_loaded'
+ * or later. Some classes are only loaded in certain contexts (e.g. admin, AJAX, REST) and
+ * PH_Countries is created on 'init', so null will be returned when they haven't been created.
+ *
+ * @param  string $class_name The class name, e.g. 'PH_Additional_Fields'. Case-insensitive.
+ * @return object|null The instance, or null if the class hasn't been instantiated/registered.
+ */
+if ( ! function_exists( 'ph_get_instance' ) ) {
+    function ph_get_instance( $class_name ) {
+        return PropertyHive::get_registered_instance( $class_name );
+    }
 }
 
 // Global for backwards compatibility.

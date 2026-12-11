@@ -281,4 +281,4 @@ class PH_Admin_CPT_Tenancy extends PH_Admin_CPT {
 
 endif;
 
-return new PH_Admin_CPT_Tenancy();
+return PropertyHive::register_instance( new PH_Admin_CPT_Tenancy() );

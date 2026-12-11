@@ -535,4 +535,4 @@ class PH_Elementor {
     }
 }
 
-new PH_Elementor();
+PropertyHive::register_instance( new PH_Elementor() );

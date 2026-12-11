@@ -1138,4 +1138,4 @@ class PH_Admin {
     }
 }
 
-return new PH_Admin();
+return PropertyHive::register_instance( new PH_Admin() );

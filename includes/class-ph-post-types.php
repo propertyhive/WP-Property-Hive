@@ -1532,4 +1532,4 @@ class PH_Post_types {
     }
 }
 
-new PH_Post_types();
+PropertyHive::register_instance( new PH_Post_types() );

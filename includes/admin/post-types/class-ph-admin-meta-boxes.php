@@ -2827,6 +2827,6 @@ class PH_Admin_Meta_Boxes {
 
 }
 
-new PH_Admin_Meta_Boxes();
+PropertyHive::register_instance( new PH_Admin_Meta_Boxes() );
 
 }

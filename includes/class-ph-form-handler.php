@@ -174,4 +174,4 @@ class PH_Form_Handler {
 	}
 }
 
-new PH_Form_Handler();
+PropertyHive::register_instance( new PH_Form_Handler() );

@@ -76,4 +76,4 @@ class PH_Avada {
 	}
 }
 
-new PH_Avada();
+PropertyHive::register_instance( new PH_Avada() );

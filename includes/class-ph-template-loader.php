@@ -321,4 +321,4 @@ class PH_Template_Loader {
 
 }
 
-new PH_Template_Loader();
+PropertyHive::register_instance( new PH_Template_Loader() );
