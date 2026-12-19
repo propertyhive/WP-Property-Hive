@@ -24,12 +24,42 @@ class PH_Query {
     /** Keyword normalized by this request's meta-query builder, shared across query instances. */
     private static $normalized_keyword = null;
 
-    /** Read a department slug for this query without changing the shared request. */
-    private function get_requested_department() {
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A public search filter only; it does not authorize a write.
-        return isset( $_REQUEST['department'] ) && is_string( $_REQUEST['department'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['department'] ) ) : null;
-    }
+    /**
+	 * Return a recognised, active department slug, or null.
+	 *
+	 * @return string|null
+	 */
+	private function get_requested_department() {
+	    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only search filter.
+	    if ( ! isset( $_REQUEST['department'] ) || ! is_string( $_REQUEST['department'] ) ) {
+	        return null;
+	    }
 
+	    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only search filter.
+	    $department = wp_unslash( $_REQUEST['department'] );
+
+	    if ( '' === $department ) {
+	        return null;
+	    }
+
+	    $departments = ph_get_departments();
+
+	    if ( ! array_key_exists( $department, $departments ) ) {
+	        return null;
+	    }
+
+	    $active_option = 'propertyhive_active_departments_' . str_replace(
+	        'residential-',
+	        '',
+	        $department
+	    );
+
+	    if ( 'yes' !== get_option( $active_option ) ) {
+	        return null;
+	    }
+
+	    return $department;
+	}
 
 	/** @public array Query vars to add to wp */
 	public $query_vars = array();
