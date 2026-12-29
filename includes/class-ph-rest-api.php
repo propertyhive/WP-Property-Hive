@@ -121,7 +121,7 @@ class PH_Rest_Api {
 	 */
 	public function check_property_read_visibility( $response, $handler, $request ) {
 		if ( is_wp_error( $response ) || ! in_array( $request->get_method(), array( 'GET', 'HEAD' ), true )
-			|| ! preg_match( '#^/wp/v2/property/[0-9]+/?$#', $request->get_route() ) ) {
+			|| ! preg_match( '#^/wp/v2/property/[0-9]+/?$#i', $request->get_route() ) ) {
 			return $response;
 		}
 
@@ -159,7 +159,7 @@ class PH_Rest_Api {
 
 	public function block_enquiry_rest_listing($response, $server, $request) 
 	{
-	    if ( preg_match( '#^/wp/v2/enquiry(?:/|$)#', $request->get_route() ) )
+	    if ( preg_match( '#^/wp/v2/enquiry(?:/|$)#i', $request->get_route() ) )
 	    {
 	    	$current_user = wp_get_current_user();
 
