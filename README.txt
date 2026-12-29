@@ -234,7 +234,7 @@ The free core plugin contains the foundations that you need to create a property
 * Corrected Google reCAPTCHA v2 to reset only the enquiry form being submitted when multiple forms appear on a page
 * Corrected import add on screen not opening when 'Property Hive Only Mode' enabled
 * Corrected security vulnerabilities whereby property searches now validate department passed in query string and safely include property summary description in keyword results
-* Corrected REST API access restrictions for routes using mixed letter casing. Thanks to Phichit Sapnan (@arwangpopularr, https://github.com/arwangpopularr)
+* Corrected REST API access restrictions for routes using mixed letter casing. Thanks to Phichit Sapnan (@arwangpopularr, [https://github.com/arwangpopularr](https://github.com/arwangpopularr))
 * Corrected translator comments for time labels, notes, dropdowns and Mapbox settings
 * Declared compatibility for WordPress 7.2
 
