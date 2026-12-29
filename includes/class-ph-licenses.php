@@ -586,20 +586,17 @@ class PH_Licenses {
 				continue;
 			}
 
-			$free_feature = false;
+			// Only catalogue-listed paid add-ons require verification. Unknown/custom add-ons do not.
 			foreach ( $features as $feature )
 			{
 				if ( is_array( $feature ) && isset( $feature['wordpress_plugin_file'], $feature['plans'] ) && is_array( $feature['plans'] ) && $plugin_path === wp_normalize_path( $feature['wordpress_plugin_file'] ) )
 				{
-					$free_feature = in_array( 'free', $feature['plans'], true );
+					if ( ! empty( $feature['plans'] ) && ! in_array( 'free', $feature['plans'], true ) )
+					{
+						return true;
+					}
 					break;
 				}
-			}
-
-			// Older add-ons may not appear in the current catalogue and still require verification.
-			if ( ! $free_feature )
-			{
-				return true;
 			}
 		}
 
