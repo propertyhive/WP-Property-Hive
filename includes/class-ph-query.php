@@ -21,9 +21,6 @@ if ( ! class_exists( 'PH_Query' ) ) :
  */
 class PH_Query {
 
-    /** Keyword normalized by this request's meta-query builder, shared across query instances. */
-    private static $normalized_keyword = null;
-
     /**
 	 * Return a recognised, active department slug, or null.
 	 *
@@ -110,7 +107,7 @@ class PH_Query {
 			add_action( 'wp', array( $this, 'remove_property_query' ) );
 			add_action( 'wp', array( $this, 'remove_ordering_args' ) );
         	add_filter( 'posts_where', array( $this, 'commercial_display_where' ), 10, 2 );
-        	add_filter( 'posts_where', array( $this, 'keyword_excerpt_where' ), 10, 2 );
+        	add_filter( 'get_meta_sql', array( $this, 'keyword_excerpt_meta_sql' ), 0, 6 );
         	add_action( 'pre_get_posts', array( $this, 'custom_order_properties_by_availability' ), 10, 2 );
 		}
 
@@ -186,29 +183,42 @@ class PH_Query {
         }, 10, 2);
 	}
 
-	public function keyword_excerpt_where( $where, $query )
-	{
-		if ( ( is_array($query->get('post_type')) && in_array('property', $query->get('post_type')) ) || ( !is_array($query->get('post_type')) && $query->get('post_type') == 'property' ) )
+    /**
+     * Include excerpt matches while WordPress builds the keyword meta clauses.
+     *
+     * @access public
+     * @return array
+     */
+    public function keyword_excerpt_meta_sql( $sql, $queries, $type, $primary_table, $primary_id_column, $context )
+    {
+        if ( $type != 'post' || ! ( $context instanceof WP_Query ) )
         {
-        	global $wpdb;
-
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The public keyword filter reads the request, sanitizes/SQL-escapes it, and contributes only to the current SQL WHERE clause. This exact annotation covers only NonceVerification.Recommended; retain all sanitizer and SQL-safety checks.
-            if ( isset($_REQUEST['keyword']) && is_string( $_REQUEST['keyword'] ) && $_REQUEST['keyword'] != '' )
-        	{
-                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only search; reuse the already-unslashed value produced by keyword_meta_query when available.
-                $keyword = isset( self::$normalized_keyword ) && $_REQUEST['keyword'] === self::$normalized_keyword ? self::$normalized_keyword : sanitize_text_field( wp_unslash( $_REQUEST['keyword'] ) );
-        		$ref_pos = strpos($where, '_features_concatenated');
-        		if ( $ref_pos !== FALSE )
-        		{
-                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The public keyword filter reads the request, sanitizes/SQL-escapes it, and contributes only to the current SQL WHERE clause. This exact annotation covers only NonceVerification.Recommended; retain all sanitizer and SQL-safety checks.
-                    $str_to_insert = " $wpdb->posts.post_excerpt LIKE '%" . esc_sql( $keyword ) . "%' OR ";
-	        		$where = substr_replace($where, $str_to_insert, $ref_pos - 18, 0);
-	        	}
-        	}
+            return $sql;
         }
 
-        return $where;
-	}
+        $post_type = $context->get( 'post_type' );
+        if ( $post_type != 'property' && !( is_array($post_type) && in_array('property', $post_type, true) ) )
+        {
+            return $sql;
+        }
+
+        $has_excerpt = false;
+        array_walk_recursive( $queries, function( $value, $key ) use ( &$has_excerpt )
+        {
+            if ( $key === 'propertyhive_keyword_excerpt' && is_string($value) )
+            {
+                $has_excerpt = true;
+            }
+        } );
+
+        if ( !$has_excerpt )
+        {
+            return $sql;
+        }
+
+        $meta_query = new PH_Keyword_Meta_Query( $queries );
+        return $meta_query->get_keyword_sql( $context->meta_query );
+    }
 
     public function commercial_display_where( $where, $query ) 
     {
@@ -2529,9 +2539,8 @@ class PH_Query {
 
 			$request_keyword = trim($request_keyword);
 
-            // Keep the normalized request value available to the existing excerpt query and extension filters.
+            // Keep the normalized request value available to extension filters.
             $_REQUEST['keyword'] = $request_keyword;
-            self::$normalized_keyword = $request_keyword;
 
             $keywords = array( $request_keyword );
 
@@ -2591,6 +2600,13 @@ class PH_Query {
 					    'value'   => $keyword,
 					    'compare' => 'LIKE'
 					);
+
+                    // Keep the excerpt alternative inside the keyword OR group.
+                    if ( $field == '_features_concatenated' && $keyword === $request_keyword && $request_keyword !== '' )
+                    {
+                        end($meta_query);
+                        $meta_query[key($meta_query)]['propertyhive_keyword_excerpt'] = $request_keyword;
+                    }
 	      		}
 			}
 			if ( in_array('_address_postcode', $fields_to_query) )
@@ -2782,6 +2798,70 @@ class PH_Query {
 	    
 	}
 
+}
+
+endif;
+
+/**
+ * Builds keyword meta clauses with a safely grouped excerpt alternative.
+ *
+ * @class PH_Keyword_Meta_Query
+ * @package PropertyHive/Classes
+ */
+
+if ( ! class_exists( 'PH_Keyword_Meta_Query' ) ) :
+
+class PH_Keyword_Meta_Query extends WP_Meta_Query {
+
+    /**
+     * Build clauses using the same tables as the original WordPress meta query.
+     * Filters continue to run once, on the outer get_meta_sql call.
+     *
+     * @access public
+     * @return array
+     */
+    public function get_keyword_sql( $meta_query )
+    {
+        $this->meta_table = $meta_query->meta_table;
+        $this->meta_id_column = $meta_query->meta_id_column;
+        $this->primary_table = $meta_query->primary_table;
+        $this->primary_id_column = $meta_query->primary_id_column;
+
+        $sql = $this->get_sql_clauses();
+
+        // Match WordPress handling of queries containing NOT EXISTS clauses.
+        if ( strpos($sql['join'], 'LEFT JOIN') !== FALSE )
+        {
+            $sql['join'] = str_replace( 'INNER JOIN', 'LEFT JOIN', $sql['join'] );
+        }
+
+        return $sql;
+    }
+
+    /**
+     * Add the excerpt alternative to its own keyword clause, before SQL assembly.
+     *
+     * @access public
+     * @return array
+     */
+    public function get_sql_for_clause( &$clause, $parent_query, $clause_key = '' )
+    {
+        global $wpdb;
+
+        $sql = parent::get_sql_for_clause( $clause, $parent_query, $clause_key );
+
+        if ( isset($clause['propertyhive_keyword_excerpt']) && is_string($clause['propertyhive_keyword_excerpt']) && !empty($sql['where']) )
+        {
+            $excerpt_where = $wpdb->prepare(
+                "$this->primary_table.post_excerpt LIKE %s",
+                '%' . $wpdb->esc_like( $clause['propertyhive_keyword_excerpt'] ) . '%'
+            );
+
+            $sql['where'] = array( '( (' . implode( ' AND ', $sql['where'] ) . ') OR ' . $excerpt_where . ' )' );
+        }
+
+        return $sql;
+    }
 }
 
 endif;
