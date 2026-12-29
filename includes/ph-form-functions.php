@@ -1606,8 +1606,23 @@ function ph_form_field( $key, $field )
         {
             $site_key = isset( $field['site_key'] ) && is_string( $field['site_key'] ) ? $field['site_key'] : '';
             // phpcs:ignore PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent, WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Provider maintains this API endpoint without a plugin version. Required by the configured Google reCAPTCHA service.
-            wp_enqueue_script( 'propertyhive-recaptcha', 'https://www.google.com/recaptcha/api.js', array(), null, true );
-            $output .= '<div class="g-recaptcha" data-sitekey="' . esc_attr( $site_key ) . '"></div>';
+            if ( ! wp_script_is( 'propertyhive-recaptcha', 'enqueued' ) )
+            {
+                wp_enqueue_script( 'propertyhive-recaptcha', 'https://www.google.com/recaptcha/api.js?onload=ph_init_recaptcha&render=explicit', array(), null, true );
+                // Keep the widget ID returned by Google so each form can reset its own CAPTCHA.
+                wp_add_inline_script( 'propertyhive-recaptcha',
+                    'function ph_init_recaptcha() {
+                        document.querySelectorAll(".ph-recaptcha").forEach(function(element) {
+                            if (element.getAttribute("data-ph-recaptcha-widget-id") === null) {
+                                var widget_id = grecaptcha.render(element, {sitekey: element.getAttribute("data-sitekey")});
+                                element.setAttribute("data-ph-recaptcha-widget-id", widget_id);
+                            }
+                        });
+                    }',
+                    'before'
+                );
+            }
+            $output .= '<div class="g-recaptcha ph-recaptcha" data-sitekey="' . esc_attr( $site_key ) . '"></div>';
             break;
         }
         case "recaptcha-v3":

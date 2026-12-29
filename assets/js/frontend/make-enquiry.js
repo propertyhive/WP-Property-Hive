@@ -115,10 +115,24 @@ function ph_submit_property_enquiry(form_obj)
 
         if ( propertyhive_make_property_enquiry_params.captcha_service == 'recaptcha' )
         {
-            // Reset reCAPTCHA for v2 (checkbox version)
-            if (typeof grecaptcha !== 'undefined' && typeof grecaptcha.reset === 'function') {
-                grecaptcha.reset();
-            }
+            ph_reset_property_enquiry_recaptcha(form_obj);
+        }
+    });
+}
+// Reset only v2 widgets rendered inside the submitted form, including widget ID 0.
+function ph_reset_property_enquiry_recaptcha(form_obj)
+{
+    if ( typeof grecaptcha === 'undefined' || typeof grecaptcha.reset !== 'function' )
+    {
+        return;
+    }
+
+    form_obj.find('[data-ph-recaptcha-widget-id]').each(function()
+    {
+        var widget_id = jQuery(this).attr('data-ph-recaptcha-widget-id');
+        if ( /^\d+$/.test(widget_id) )
+        {
+            grecaptcha.reset(parseInt(widget_id, 10));
         }
     });
 }
