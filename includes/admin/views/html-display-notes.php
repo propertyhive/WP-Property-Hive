@@ -412,7 +412,7 @@ if ($section != 'enquiry')
 						if ( !empty($note['author']) && $note['author'] !== 'Property Hive' )
 						{
 							printf( 
-								/* translators: %s: author name */
+								/* translators: %s: Note author. */
 								esc_html__( 'by %s', 'propertyhive' ),
 								esc_html($note['author']) 
 							);

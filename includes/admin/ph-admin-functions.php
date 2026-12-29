@@ -318,7 +318,7 @@ function propertyhive_human_time_difference( $timestamp )
     if ( $now - $timestamp > 0 ) 
     {
         return sprintf(
-            /* translators: %s: human-readable time difference (e.g. "5 minutes") */
+            /* translators: %s: Elapsed time. */
             __( '%s ago', 'propertyhive' ),
             human_time_diff( $timestamp, $now )
         );

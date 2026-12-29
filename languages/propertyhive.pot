@@ -2,27 +2,25 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Property Hive 2.5.0\n"
+"Project-Id-Version: Property Hive 2.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/propertyhive\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T21:13:12+00:00\n"
+"POT-Creation-Date: 2026-12-29T14:08:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.6.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: propertyhive\n"
 
 #. Plugin Name of the plugin
 #. translators: %s: Elapsed time.
-#: includes/admin/class-ph-admin-menus.php:129
-#: includes/admin/class-ph-admin-menus.php:135
-#: includes/admin/class-ph-admin-menus.php:137
-#: includes/admin/class-ph-admin-menus.php:193
-#: includes/admin/class-ph-admin-onboarding.php:1148
-#: includes/admin/class-ph-admin-onboarding.php:1149
-#: includes/class-ph-ajax.php:2181
+#: propertyhive.php
+#: includes/admin/class-ph-admin-menus.php:171
+#: includes/admin/class-ph-admin-onboarding.php:1151
+#: includes/admin/class-ph-admin-onboarding.php:1152
+#: includes/class-ph-ajax.php:2182
 #: includes/class-ph-elementor.php:332
 #: includes/salient-widgets/property-actions.php:41
 #: includes/salient-widgets/property-address-county.php:41
@@ -63,25 +61,29 @@ msgid "Property Hive"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: propertyhive.php
 msgid "https://wordpress.org/plugins/propertyhive/"
 msgstr ""
 
 #. Description of the plugin
+#: propertyhive.php
 msgid "Property Hive has everything you need to build estate agency websites"
 msgstr ""
 
 #. Author of the plugin
+#: propertyhive.php
 msgid "PropertyHive"
 msgstr ""
 
 #. Author URI of the plugin
+#: propertyhive.php
 msgid "https://wp-property-hive.com"
 msgstr ""
 
 #: includes/admin/class-ph-admin-applicant-list.php:75
 #: includes/admin/class-ph-admin-applicant-list.php:164
 #: includes/admin/class-ph-admin-applicant-list.php:302
-#: includes/admin/class-ph-admin-menus.php:291
+#: includes/admin/class-ph-admin-menus.php:269
 #: includes/admin/post-types/class-ph-admin-cpt-contact.php:567
 msgid "Generate Applicant List"
 msgstr ""
@@ -223,12 +225,12 @@ msgstr ""
 #: includes/admin/class-ph-admin.php:975
 #: includes/admin/class-ph-admin.php:1026
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:214
-#: includes/class-ph-ajax.php:179
-#: includes/class-ph-ajax.php:406
-#: includes/class-ph-ajax.php:588
-#: includes/class-ph-ajax.php:3224
-#: includes/class-ph-ajax.php:8047
-#: includes/class-ph-emails.php:102
+#: includes/class-ph-ajax.php:180
+#: includes/class-ph-ajax.php:407
+#: includes/class-ph-ajax.php:589
+#: includes/class-ph-ajax.php:3100
+#: includes/class-ph-ajax.php:8070
+#: includes/class-ph-emails.php:105
 msgid "Insufficient permissions"
 msgstr ""
 
@@ -286,7 +288,8 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-applicant.php:67
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-applicant.php:138
 #: includes/admin/settings/class-ph-settings-offices.php:423
-#: includes/class-ph-ajax.php:1786
+#: includes/class-ph-ajax.php:1787
+#: includes/class-ph-emails.php:885
 msgid "Name"
 msgstr ""
 
@@ -310,7 +313,8 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-applicant.php:161
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-applicant.php:75
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-applicant.php:155
-#: includes/class-ph-ajax.php:1811
+#: includes/class-ph-ajax.php:1812
+#: includes/class-ph-emails.php:886
 #: includes/ph-form-functions.php:514
 #: includes/ph-form-functions.php:579
 #: templates/account/login-form.php:27
@@ -338,7 +342,8 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-applicant.php:153
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-applicant.php:71
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-applicant.php:147
-#: includes/class-ph-ajax.php:1806
+#: includes/class-ph-ajax.php:1807
+#: includes/class-ph-emails.php:887
 #: includes/ph-form-functions.php:589
 msgid "Telephone Number"
 msgstr ""
@@ -357,7 +362,7 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-applicant.php:163
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-property.php:43
 #: includes/admin/settings/class-ph-settings-offices.php:424
-#: includes/class-ph-ajax.php:1801
+#: includes/class-ph-ajax.php:1802
 #: templates/account/owner-properties.php:26
 msgid "Address"
 msgstr ""
@@ -487,11 +492,11 @@ msgstr ""
 #: includes/admin/views/html-viewing-actions.php:747
 #: includes/admin/views/html-viewing-actions.php:769
 #: includes/admin/views/html-viewing-actions.php:788
-#: includes/class-ph-ajax.php:4067
-#: includes/class-ph-ajax.php:4089
-#: includes/class-ph-ajax.php:4157
-#: includes/class-ph-ajax.php:4173
-#: includes/class-ph-ajax.php:4195
+#: includes/class-ph-ajax.php:3943
+#: includes/class-ph-ajax.php:3965
+#: includes/class-ph-ajax.php:4033
+#: includes/class-ph-ajax.php:4049
+#: includes/class-ph-ajax.php:4071
 msgid "Cancel"
 msgstr ""
 
@@ -583,6 +588,7 @@ msgstr ""
 
 #. translators: %s: URL to Property Hive documentation
 #: includes/admin/class-ph-admin-help.php:46
+#, php-format
 msgid "Should you need help understanding, using, or extending Property Hive, <a href=\"%s\" target=\"_blank\">please read our documentation</a>. You will find all kinds of resources including snippets, tutorials and much more."
 msgstr ""
 
@@ -636,6 +642,7 @@ msgstr ""
 
 #. translators: 1: Opening link tag to the WordPress.org SMTP plugins page, 2: Closing link tag.
 #: includes/admin/class-ph-admin-matching-applicants.php:134
+#, php-format
 msgid "When sending out lots of emails we recommend using %1$sa plugin%2$s to send them out using SMTP. Your web developer or hosting company should be able to advise on this."
 msgstr ""
 
@@ -648,35 +655,35 @@ msgstr ""
 msgid "Your settings have been saved."
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:195
+#: includes/admin/class-ph-admin-menus.php:173
 #: includes/admin/class-ph-admin-reports.php:60
 #: includes/admin/post-types/class-ph-admin-cpt-enquiry.php:252
-#: includes/class-ph-ajax.php:2650
+#: includes/class-ph-emails.php:988
 #: includes/class-ph-post-types.php:581
 #: includes/ph-template-functions.php:1419
 #: templates/search/loop-start.php:15
 msgid "Properties"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:199
+#: includes/admin/class-ph-admin-menus.php:177
 msgid "Property Owners and Landlords"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:199
+#: includes/admin/class-ph-admin-menus.php:177
 msgid "Owners &amp; Landlords"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:200
+#: includes/admin/class-ph-admin-menus.php:178
 #: includes/admin/class-ph-admin-post-types.php:809
 msgid "Applicants"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:201
+#: includes/admin/class-ph-admin-menus.php:179
 #: includes/admin/class-ph-admin-post-types.php:823
 msgid "Third Party Contacts"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:233
+#: includes/admin/class-ph-admin-menus.php:211
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1256
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1301
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1759
@@ -686,13 +693,13 @@ msgstr ""
 msgid "Enquiries"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:238
+#: includes/admin/class-ph-admin-menus.php:216
 #: includes/admin/settings/class-ph-settings-general.php:235
 #: includes/class-ph-post-types.php:729
 msgid "Appraisals"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:243
+#: includes/admin/class-ph-admin-menus.php:221
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1076
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1118
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1507
@@ -704,7 +711,7 @@ msgstr ""
 msgid "Viewings"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:248
+#: includes/admin/class-ph-admin-menus.php:226
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1147
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1188
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1593
@@ -713,7 +720,7 @@ msgstr ""
 msgid "Offers"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:249
+#: includes/admin/class-ph-admin-menus.php:227
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1198
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1239
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1612
@@ -722,7 +729,7 @@ msgstr ""
 msgid "Sales"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:254
+#: includes/admin/class-ph-admin-menus.php:232
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1323
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1685
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1708
@@ -731,38 +738,38 @@ msgstr ""
 msgid "Tenancies"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:285
+#: includes/admin/class-ph-admin-menus.php:263
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:1349
 #: includes/admin/post-types/class-ph-admin-meta-boxes.php:2456
 msgid "Management"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:290
-#: includes/admin/class-ph-admin-menus.php:292
+#: includes/admin/class-ph-admin-menus.php:268
+#: includes/admin/class-ph-admin-menus.php:270
 msgid "Applicant Matching Properties"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:292
+#: includes/admin/class-ph-admin-menus.php:270
 msgid "Applicant Matching Applicants"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:293
+#: includes/admin/class-ph-admin-menus.php:271
 msgid "Merge Duplicate Contacts"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:378
+#: includes/admin/class-ph-admin-menus.php:356
 msgid "Import Properties"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:391
+#: includes/admin/class-ph-admin-menus.php:369
 msgid "Reports"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:398
+#: includes/admin/class-ph-admin-menus.php:376
 msgid "Property Hive Settings"
 msgstr ""
 
-#: includes/admin/class-ph-admin-menus.php:398
+#: includes/admin/class-ph-admin-menus.php:376
 #: propertyhive.php:214
 msgid "Settings"
 msgstr ""
@@ -825,152 +832,154 @@ msgid "Please choose a valid license type."
 msgstr ""
 
 #: includes/admin/class-ph-admin-onboarding.php:372
-#: includes/admin/class-ph-admin-onboarding.php:1566
+#: includes/admin/class-ph-admin-onboarding.php:1569
 msgid "Please enter your license key."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:432
-#: includes/admin/class-ph-admin-onboarding.php:441
-#: includes/admin/class-ph-admin-onboarding.php:480
-#: includes/admin/class-ph-admin-onboarding.php:493
-#: includes/admin/class-ph-admin-onboarding.php:1570
+#: includes/admin/class-ph-admin-onboarding.php:435
+#: includes/admin/class-ph-admin-onboarding.php:444
+#: includes/admin/class-ph-admin-onboarding.php:483
+#: includes/admin/class-ph-admin-onboarding.php:496
+#: includes/admin/class-ph-admin-onboarding.php:1573
 msgid "That key wasn't recognised. Check for typos, or recover your key. You can keep going and add it later - nothing is lost."
 msgstr ""
 
 #. translators: %s: license service error detail.
-#: includes/admin/class-ph-admin-onboarding.php:471
+#: includes/admin/class-ph-admin-onboarding.php:474
+#, php-format
 msgid "That key wasn't recognised. Check for typos, or recover your key. You can keep going and add it later - nothing is lost. %s"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:480
+#: includes/admin/class-ph-admin-onboarding.php:483
 msgid "Your Property Hive license key is inactive. You can keep going and add it later - nothing is lost."
 msgstr ""
 
 #. translators: %s: license expiry date.
-#: includes/admin/class-ph-admin-onboarding.php:491
+#: includes/admin/class-ph-admin-onboarding.php:494
+#, php-format
 msgid "License expired on %s."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:535
+#: includes/admin/class-ph-admin-onboarding.php:538
 msgid "You do not have permission to restart setup."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:541
+#: includes/admin/class-ph-admin-onboarding.php:544
 msgid "The setup wizard can only be restarted on local, development or staging sites."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:559
-#: includes/admin/class-ph-admin-onboarding.php:1112
+#: includes/admin/class-ph-admin-onboarding.php:562
+#: includes/admin/class-ph-admin-onboarding.php:1115
 msgid "You do not have permission to run setup."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:734
-#: includes/admin/class-ph-admin-onboarding.php:736
-#: includes/admin/class-ph-admin-onboarding.php:1574
+#: includes/admin/class-ph-admin-onboarding.php:737
+#: includes/admin/class-ph-admin-onboarding.php:739
+#: includes/admin/class-ph-admin-onboarding.php:1577
 msgid "Please choose at least one property sector."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:767
-#: includes/admin/class-ph-admin-onboarding.php:769
-#: includes/admin/class-ph-admin-onboarding.php:1575
+#: includes/admin/class-ph-admin-onboarding.php:770
+#: includes/admin/class-ph-admin-onboarding.php:772
+#: includes/admin/class-ph-admin-onboarding.php:1578
 msgid "Please choose a valid country."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:801
+#: includes/admin/class-ph-admin-onboarding.php:804
 msgid "Please check your office details."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:812
+#: includes/admin/class-ph-admin-onboarding.php:815
 msgid "My Office"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:822
+#: includes/admin/class-ph-admin-onboarding.php:825
 msgid "Office details could not be saved."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:872
-#: includes/admin/class-ph-admin-onboarding.php:874
-#: includes/admin/class-ph-admin-onboarding.php:1576
+#: includes/admin/class-ph-admin-onboarding.php:875
+#: includes/admin/class-ph-admin-onboarding.php:877
+#: includes/admin/class-ph-admin-onboarding.php:1579
 msgid "Please choose how you will use Property Hive."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:935
-#: includes/admin/class-ph-admin-onboarding.php:937
-#: includes/admin/class-ph-admin-onboarding.php:1577
+#: includes/admin/class-ph-admin-onboarding.php:938
+#: includes/admin/class-ph-admin-onboarding.php:940
+#: includes/admin/class-ph-admin-onboarding.php:1580
 msgid "Please choose whether to import demo data."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:944
-#: includes/admin/class-ph-admin-onboarding.php:946
+#: includes/admin/class-ph-admin-onboarding.php:947
+#: includes/admin/class-ph-admin-onboarding.php:949
 msgid "Demo data could not be imported. Please try again or choose No."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1022
+#: includes/admin/class-ph-admin-onboarding.php:1025
 msgid "You already have an active Property Hive subscription on this site."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1039
+#: includes/admin/class-ph-admin-onboarding.php:1042
 msgid "Your license is active - add-on updates are enabled."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1151
+#: includes/admin/class-ph-admin-onboarding.php:1154
 msgid "Skip setup"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1162
+#: includes/admin/class-ph-admin-onboarding.php:1165
 msgid "Let's get Property Hive set up for you. Answer a few quick questions and we'll take care of the basics."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1170
+#: includes/admin/class-ph-admin-onboarding.php:1173
 msgid "Which property sectors do you work in?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1171
+#: includes/admin/class-ph-admin-onboarding.php:1174
 msgid "Choose the ones you want to use in Property Hive."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1173
+#: includes/admin/class-ph-admin-onboarding.php:1176
 msgid "Residential sales"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1173
+#: includes/admin/class-ph-admin-onboarding.php:1176
 msgid "Market and manage properties for sale."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1174
+#: includes/admin/class-ph-admin-onboarding.php:1177
 msgid "Residential lettings"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1174
+#: includes/admin/class-ph-admin-onboarding.php:1177
 msgid "Manage lettings, tenancies and landlords."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1175
+#: includes/admin/class-ph-admin-onboarding.php:1178
 #: includes/admin/settings/class-ph-settings-custom-fields.php:268
 #: includes/admin/settings/class-ph-settings-custom-fields.php:300
 #: includes/ph-core-functions.php:220
 msgid "Commercial"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1175
+#: includes/admin/class-ph-admin-onboarding.php:1178
 msgid "Manage commercial properties."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1178
+#: includes/admin/class-ph-admin-onboarding.php:1181
 #: includes/admin/settings/class-ph-settings-general.php:31
 #: includes/admin/settings/class-ph-settings-general.php:46
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1182
+#: includes/admin/class-ph-admin-onboarding.php:1185
 msgid "Where does your agency operate?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1183
+#: includes/admin/class-ph-admin-onboarding.php:1186
 msgid "Choose your country and we'll set the right currency and regional settings for Property Hive."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1185
+#: includes/admin/class-ph-admin-onboarding.php:1188
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-appraisal-property.php:163
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-contact-correspondence-address.php:114
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-address.php:225
@@ -978,39 +987,39 @@ msgstr ""
 msgid "Country"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1193
+#: includes/admin/class-ph-admin-onboarding.php:1196
 msgid "General > International"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1197
+#: includes/admin/class-ph-admin-onboarding.php:1200
 msgid "What are your office details?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1198
+#: includes/admin/class-ph-admin-onboarding.php:1201
 msgid "Tell us about your main office and we'll get it set up in Property Hive."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1202
+#: includes/admin/class-ph-admin-onboarding.php:1205
 msgid "Find address"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1203
+#: includes/admin/class-ph-admin-onboarding.php:1206
 msgid "Start typing an address or postcode"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1211
-#: includes/admin/class-ph-admin-onboarding.php:1678
+#: includes/admin/class-ph-admin-onboarding.php:1214
+#: includes/admin/class-ph-admin-onboarding.php:1681
 msgid "Office name"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1216
-#: includes/admin/class-ph-admin-onboarding.php:1679
+#: includes/admin/class-ph-admin-onboarding.php:1219
+#: includes/admin/class-ph-admin-onboarding.php:1682
 #: includes/admin/settings/class-ph-settings-offices.php:103
 msgid "Address Line 1"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1221
-#: includes/admin/class-ph-admin-onboarding.php:1680
+#: includes/admin/class-ph-admin-onboarding.php:1224
+#: includes/admin/class-ph-admin-onboarding.php:1683
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-appraisal-property-owner.php:158
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-appraisal-property.php:85
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-contact-correspondence-address.php:59
@@ -1024,35 +1033,35 @@ msgstr ""
 msgid "Address Line 2"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1226
-#: includes/admin/class-ph-admin-onboarding.php:1681
+#: includes/admin/class-ph-admin-onboarding.php:1229
+#: includes/admin/class-ph-admin-onboarding.php:1684
 #: includes/admin/settings/class-ph-settings-offices.php:121
 msgid "Address Line 3"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1231
-#: includes/admin/class-ph-admin-onboarding.php:1682
+#: includes/admin/class-ph-admin-onboarding.php:1234
+#: includes/admin/class-ph-admin-onboarding.php:1685
 #: includes/admin/settings/class-ph-settings-offices.php:130
 msgid "Address Line 4"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1236
-#: includes/admin/class-ph-admin-onboarding.php:1683
+#: includes/admin/class-ph-admin-onboarding.php:1239
+#: includes/admin/class-ph-admin-onboarding.php:1686
 #: includes/admin/settings/class-ph-settings-offices.php:139
 msgid "Postcode"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1241
-#: includes/admin/class-ph-admin-onboarding.php:1684
+#: includes/admin/class-ph-admin-onboarding.php:1244
+#: includes/admin/class-ph-admin-onboarding.php:1687
 msgid "Phone number"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1246
-#: includes/admin/class-ph-admin-onboarding.php:1685
+#: includes/admin/class-ph-admin-onboarding.php:1249
+#: includes/admin/class-ph-admin-onboarding.php:1688
 msgid "Email address"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1251
+#: includes/admin/class-ph-admin-onboarding.php:1254
 #: includes/admin/settings/class-ph-settings-offices.php:29
 #: includes/admin/settings/class-ph-settings-offices.php:66
 #: includes/admin/settings/class-ph-settings-offices.php:417
@@ -1060,146 +1069,146 @@ msgstr ""
 msgid "Offices"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1255
+#: includes/admin/class-ph-admin-onboarding.php:1258
 msgid "What else do you need?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1256
+#: includes/admin/class-ph-admin-onboarding.php:1259
 msgid "You've got the property website foundations. Now choose how else you'd like to use Property Hive."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1258
+#: includes/admin/class-ph-admin-onboarding.php:1261
 msgid "Import properties"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1258
+#: includes/admin/class-ph-admin-onboarding.php:1261
 msgid "Keep your website in sync with properties from your CRM."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1259
+#: includes/admin/class-ph-admin-onboarding.php:1262
 msgid "Use it as a CRM"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1259
+#: includes/admin/class-ph-admin-onboarding.php:1262
 msgid "Manage contacts, appraisals, viewings, offers and tenancies."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1260
+#: includes/admin/class-ph-admin-onboarding.php:1263
 msgid "Upload to portals"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1260
+#: includes/admin/class-ph-admin-onboarding.php:1263
 msgid "Automatically send your properties to third party portals."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1261
+#: includes/admin/class-ph-admin-onboarding.php:1264
 msgid "Just the website for now"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1261
+#: includes/admin/class-ph-admin-onboarding.php:1264
 msgid "No problem. You can always choose later."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1266
+#: includes/admin/class-ph-admin-onboarding.php:1269
 msgid "Pro features are included with our paid plans."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1267
+#: includes/admin/class-ph-admin-onboarding.php:1270
 msgid "You can try them free for 7 days."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1270
-#: includes/admin/class-ph-admin-onboarding.php:1294
-#: includes/admin/class-ph-admin-onboarding.php:1346
+#: includes/admin/class-ph-admin-onboarding.php:1273
+#: includes/admin/class-ph-admin-onboarding.php:1297
+#: includes/admin/class-ph-admin-onboarding.php:1349
 msgid "Start your free 7-day trial"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1271
-#: includes/admin/class-ph-admin-onboarding.php:1347
+#: includes/admin/class-ph-admin-onboarding.php:1274
+#: includes/admin/class-ph-admin-onboarding.php:1350
 msgid "What's included?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1278
+#: includes/admin/class-ph-admin-onboarding.php:1281
 msgid "Do you have a Property Hive subscription?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1290
+#: includes/admin/class-ph-admin-onboarding.php:1293
 msgid "Try Property Hive Pro free for 7 days."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1291
+#: includes/admin/class-ph-admin-onboarding.php:1294
 msgid "Pro features need a subscription."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1295
+#: includes/admin/class-ph-admin-onboarding.php:1298
 msgid "View pricing"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1301
+#: includes/admin/class-ph-admin-onboarding.php:1304
 msgid "Yes, I already have a subscription"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1301
+#: includes/admin/class-ph-admin-onboarding.php:1304
 msgid "Enter your licence key to connect it to this site."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1302
+#: includes/admin/class-ph-admin-onboarding.php:1305
 msgid "No, not yet"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1302
+#: includes/admin/class-ph-admin-onboarding.php:1305
 msgid "That's fine. You can carry on with the free version."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1311
+#: includes/admin/class-ph-admin-onboarding.php:1314
 msgid "Pro subscription key"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1318
+#: includes/admin/class-ph-admin-onboarding.php:1321
 msgid "Old-style key (purchased before October 2023)"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1325
+#: includes/admin/class-ph-admin-onboarding.php:1328
 msgid "License key"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1328
+#: includes/admin/class-ph-admin-onboarding.php:1331
 msgid "Activate"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1331
+#: includes/admin/class-ph-admin-onboarding.php:1334
 msgid "You can find your license key in your order confirmation email or your account on the Property Hive website."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1335
+#: includes/admin/class-ph-admin-onboarding.php:1338
 msgid "Old-style keys enable updates for add-ons you've already purchased. Pro features need a Pro subscription."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1342
+#: includes/admin/class-ph-admin-onboarding.php:1345
 msgid "Want to try the paid features?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1343
+#: includes/admin/class-ph-admin-onboarding.php:1346
 msgid "Try all Property Hive features free for 7 days."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1353
+#: includes/admin/class-ph-admin-onboarding.php:1356
 #: includes/admin/settings/class-ph-settings-licenses.php:31
 msgid "License"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1357
+#: includes/admin/class-ph-admin-onboarding.php:1360
 msgid "Would you like to import demo data?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1358
+#: includes/admin/class-ph-admin-onboarding.php:1361
 msgid "Add sample properties, contacts and other data so you can explore how Property Hive works before using your own."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1361
+#: includes/admin/class-ph-admin-onboarding.php:1364
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-offer-property.php:76
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:305
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:356
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:303
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:354
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-sale-property.php:68
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-property.php:76
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-property.php:76
@@ -1221,6 +1230,8 @@ msgstr ""
 #: includes/bricks-builder-widgets/property-embedded-virtual-tours.php:38
 #: includes/bricks-builder-widgets/property-images.php:50
 #: includes/class-ph-elementor.php:501
+#: includes/class-ph-rest-api.php:615
+#: includes/class-ph-rest-api.php:631
 #: includes/divi-widgets/property-negotiator-email-address.php:25
 #: includes/divi-widgets/property-negotiator-telephone-number.php:25
 #: includes/elementor-widgets/property-embedded-virtual-tours.php:89
@@ -1238,13 +1249,13 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1361
+#: includes/admin/class-ph-admin-onboarding.php:1364
 msgid "Skip the demo data and use my own."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1362
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:306
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:357
+#: includes/admin/class-ph-admin-onboarding.php:1365
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:304
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:355
 #: includes/admin/settings/class-ph-settings-custom-fields.php:961
 #: includes/admin/settings/class-ph-settings-custom-fields.php:964
 #: includes/admin/settings/class-ph-settings-custom-fields.php:969
@@ -1263,6 +1274,8 @@ msgstr ""
 #: includes/bricks-builder-widgets/property-embedded-virtual-tours.php:39
 #: includes/bricks-builder-widgets/property-images.php:51
 #: includes/class-ph-elementor.php:500
+#: includes/class-ph-rest-api.php:615
+#: includes/class-ph-rest-api.php:631
 #: includes/divi-widgets/property-negotiator-email-address.php:24
 #: includes/divi-widgets/property-negotiator-telephone-number.php:24
 #: includes/elementor-widgets/property-embedded-virtual-tours.php:88
@@ -1280,211 +1293,213 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1362
+#: includes/admin/class-ph-admin-onboarding.php:1365
 msgid "Add example data so I can explore Property Hive first."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1368
+#: includes/admin/class-ph-admin-onboarding.php:1371
 msgid "Demo data will import when you continue."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1368
+#: includes/admin/class-ph-admin-onboarding.php:1371
 msgid "The Demo Data feature will be activated and the data imported when you continue."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1373
+#: includes/admin/class-ph-admin-onboarding.php:1376
 #: includes/admin/settings/class-ph-settings-demo-data.php:29
 msgid "Demo Data"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1377
+#: includes/admin/class-ph-admin-onboarding.php:1380
 msgid "You're all set"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1378
+#: includes/admin/class-ph-admin-onboarding.php:1381
 msgid "Property Hive is ready to go. What would you like to do next?"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1393
+#: includes/admin/class-ph-admin-onboarding.php:1396
 msgid "Learn about property imports"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1394
+#: includes/admin/class-ph-admin-onboarding.php:1397
 msgid "See how it works and check if your CRM is supported"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1398
+#: includes/admin/class-ph-admin-onboarding.php:1401
 msgid "Learn about portal exports"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1399
+#: includes/admin/class-ph-admin-onboarding.php:1402
 msgid "See how it works and where you can send your properties"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1403
+#: includes/admin/class-ph-admin-onboarding.php:1406
 msgid "Create a property import"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1404
+#: includes/admin/class-ph-admin-onboarding.php:1407
 msgid "Bring properties in from your CRM"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1407
+#: includes/admin/class-ph-admin-onboarding.php:1410
 msgid "View and manage properties"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1408
+#: includes/admin/class-ph-admin-onboarding.php:1411
 msgid "Open the property list in the dashboard"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1415
+#: includes/admin/class-ph-admin-onboarding.php:1418
 msgid "Explore more settings"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1416
+#: includes/admin/class-ph-admin-onboarding.php:1419
 msgid "Take a look at your setup and make any changes"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1424
+#: includes/admin/class-ph-admin-onboarding.php:1427
 msgid "Back"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1425
-#: includes/admin/class-ph-admin-onboarding.php:1559
+#: includes/admin/class-ph-admin-onboarding.php:1428
+#: includes/admin/class-ph-admin-onboarding.php:1562
 #: includes/admin/views/html-admin-matching-applicants.php:343
 #: includes/admin/views/html-admin-matching-properties.php:477
 msgid "Continue"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1432
+#: includes/admin/class-ph-admin-onboarding.php:1435
 msgid "Help improve Property Hive"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1433
-msgid "Share non-sensitive setup and feature usage data to help us improve Property Hive. We don't collect personal, contact or property details."
+#: includes/admin/class-ph-admin-onboarding.php:1436
+msgid "Share optional usage data with Property Hive to help improve the plugin, including your website URL, administrator email address, active plugins, system information, integration details and usage statistics. Consent is withdrawable at any time by unticking this box and saving. Limited data for licence verification may still be sent when a licence key is entered or a premium add-on is active."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1473
+#: includes/admin/class-ph-admin-onboarding.php:1476
 msgid "Pro"
 msgstr ""
 
 #. translators: %s: settings location, for example General > International.
-#: includes/admin/class-ph-admin-onboarding.php:1516
+#: includes/admin/class-ph-admin-onboarding.php:1519
+#, php-format
 msgid "You can change this later under 'Property Hive > Settings > %s'."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1560
+#: includes/admin/class-ph-admin-onboarding.php:1563
 msgid "Saving..."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1561
+#: includes/admin/class-ph-admin-onboarding.php:1564
 msgid "Importing demo data..."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1562
+#: includes/admin/class-ph-admin-onboarding.php:1565
 msgid "Activating Demo Data..."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1563
+#: includes/admin/class-ph-admin-onboarding.php:1566
 msgid "Demo data imported."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1564
+#: includes/admin/class-ph-admin-onboarding.php:1567
 msgid "Demo data could not be imported. You can continue setup and try again later."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1565
+#: includes/admin/class-ph-admin-onboarding.php:1568
 msgid "The Demo Data feature could not be activated on this site."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1567
+#: includes/admin/class-ph-admin-onboarding.php:1570
 msgid "Checking your key... Contacting wp-property-hive.com - a couple of seconds."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1568
+#: includes/admin/class-ph-admin-onboarding.php:1571
 msgid "Pro activated. The features in your plan are ready to use."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1569
+#: includes/admin/class-ph-admin-onboarding.php:1572
 msgid "License valid - updates are enabled for your purchased add-ons."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1571
+#: includes/admin/class-ph-admin-onboarding.php:1574
 msgid "Want the Pro features too? Start a free 7-day trial."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1572
+#: includes/admin/class-ph-admin-onboarding.php:1575
 msgid "Property Import feature enabled"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1573
+#: includes/admin/class-ph-admin-onboarding.php:1576
 #: includes/admin/settings/class-ph-settings-licenses.php:59
 msgid "Renew License"
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1578
+#: includes/admin/class-ph-admin-onboarding.php:1581
 msgid "Office name must be 120 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1579
+#: includes/admin/class-ph-admin-onboarding.php:1582
 msgid "Address Line 1 must be 120 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1580
+#: includes/admin/class-ph-admin-onboarding.php:1583
 msgid "Address Line 2 must be 120 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1581
+#: includes/admin/class-ph-admin-onboarding.php:1584
 msgid "Address Line 3 must be 120 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1582
+#: includes/admin/class-ph-admin-onboarding.php:1585
 msgid "Address Line 4 must be 120 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1583
+#: includes/admin/class-ph-admin-onboarding.php:1586
 msgid "Postcode must be 20 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1584
+#: includes/admin/class-ph-admin-onboarding.php:1587
 msgid "Phone number must be 30 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1585
+#: includes/admin/class-ph-admin-onboarding.php:1588
 msgid "Please enter a valid phone number."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1586
+#: includes/admin/class-ph-admin-onboarding.php:1589
 msgid "Email address must be 100 characters or fewer."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1587
-#: includes/admin/class-ph-admin-onboarding.php:1729
+#: includes/admin/class-ph-admin-onboarding.php:1590
+#: includes/admin/class-ph-admin-onboarding.php:1732
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1588
+#: includes/admin/class-ph-admin-onboarding.php:1591
 msgid "Searching addresses..."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1589
+#: includes/admin/class-ph-admin-onboarding.php:1592
 msgid "No matching addresses found."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1590
+#: includes/admin/class-ph-admin-onboarding.php:1593
 msgid "Address lookup could not be completed. Please enter the address manually."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1591
+#: includes/admin/class-ph-admin-onboarding.php:1594
 msgid "Address selected."
 msgstr ""
 
-#: includes/admin/class-ph-admin-onboarding.php:1592
+#: includes/admin/class-ph-admin-onboarding.php:1595
 msgid "Skip setup? You can still configure Property Hive from settings later."
 msgstr ""
 
 #. translators: 1: field label, 2: maximum character count.
-#: includes/admin/class-ph-admin-onboarding.php:1714
+#: includes/admin/class-ph-admin-onboarding.php:1717
+#, php-format
 msgid "%1$s must be %2$d characters or fewer."
 msgstr ""
 
@@ -1518,6 +1533,7 @@ msgstr ""
 
 #. translators: %s: URL to view the property
 #: includes/admin/class-ph-admin-post-types.php:336
+#, php-format
 msgid "Property updated. <a href=\"%s\">View property</a>"
 msgstr ""
 
@@ -1548,6 +1564,7 @@ msgstr ""
 
 #. translators: %s: URL to view the property
 #: includes/admin/class-ph-admin-post-types.php:342
+#, php-format
 msgid "Property published. <a href=\"%s\">View property</a>"
 msgstr ""
 
@@ -1557,11 +1574,13 @@ msgstr ""
 
 #. translators: %s: URL to preview the property
 #: includes/admin/class-ph-admin-post-types.php:345
+#, php-format
 msgid "Property submitted. <a target=\"_blank\" href=\"%s\">Preview property</a>"
 msgstr ""
 
 #. translators: 1: formatted date, 2: URL to preview the property
 #: includes/admin/class-ph-admin-post-types.php:347
+#, php-format
 msgid "Property scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" href=\"%2$s\">Preview property</a>"
 msgstr ""
 
@@ -1575,6 +1594,7 @@ msgstr ""
 
 #. translators: %s: URL to preview the property
 #: includes/admin/class-ph-admin-post-types.php:350
+#, php-format
 msgid "Property draft updated. <a target=\"_blank\" href=\"%s\">Preview property</a>"
 msgstr ""
 
@@ -1597,6 +1617,7 @@ msgstr ""
 
 #. translators: 1: formatted date
 #: includes/admin/class-ph-admin-post-types.php:364
+#, php-format
 msgid "Contact scheduled for: <strong>%1$s</strong>."
 msgstr ""
 
@@ -1623,6 +1644,7 @@ msgstr ""
 
 #. translators: 1: formatted date
 #: includes/admin/class-ph-admin-post-types.php:379
+#, php-format
 msgid "Office scheduled for: <strong>%1$s</strong>."
 msgstr ""
 
@@ -1649,6 +1671,7 @@ msgstr ""
 
 #. translators: 1: formatted date
 #: includes/admin/class-ph-admin-post-types.php:395
+#, php-format
 msgid "Enquiry scheduled for: <strong>%1$s</strong>."
 msgstr ""
 
@@ -1662,7 +1685,6 @@ msgstr ""
 
 #: includes/admin/class-ph-admin-post-types.php:532
 #: includes/admin/class-ph-admin-post-types.php:944
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:358
 msgid "All Offices"
 msgstr ""
 
@@ -1727,7 +1749,6 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-enquiry-record-details.php:78
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-enquiry-record-details.php:114
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-record-details.php:85
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:356
 #: includes/admin/settings/class-ph-settings-frontend.php:1130
 #: includes/admin/views/html-bulk-edit-property.php:120
 #: includes/admin/views/html-contact-enquiries-meta-box.php:61
@@ -1771,7 +1792,6 @@ msgstr ""
 #: includes/admin/class-ph-admin-post-types.php:1250
 #: includes/admin/class-ph-admin-post-types.php:1366
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-details.php:45
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:301
 #: includes/class-ph-tenancy.php:136
 #: includes/ph-core-functions.php:230
 #: includes/ph-core-functions.php:341
@@ -1786,23 +1806,19 @@ msgid "Carried Out"
 msgstr ""
 
 #: includes/admin/class-ph-admin-post-types.php:1035
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:282
 msgid "Won"
 msgstr ""
 
 #: includes/admin/class-ph-admin-post-types.php:1039
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:284
 msgid "Lost"
 msgstr ""
 
 #: includes/admin/class-ph-admin-post-types.php:1043
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:283
 msgid "Instructed"
 msgstr ""
 
 #: includes/admin/class-ph-admin-post-types.php:1047
 #: includes/admin/class-ph-admin-post-types.php:1374
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:285
 #: includes/ph-core-functions.php:237
 #: includes/ph-formatting-functions.php:141
 #: templates/account/applicant-viewings.php:47
@@ -1844,7 +1860,6 @@ msgid "Overdue"
 msgstr ""
 
 #: includes/admin/class-ph-admin-post-types.php:1358
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:280
 msgid "Booked"
 msgstr ""
 
@@ -1918,6 +1933,7 @@ msgstr ""
 
 #. translators: 1: number of items, 2: post type label
 #: includes/admin/class-ph-admin.php:66
+#, php-format
 msgid "%1$s %2$s moved to archive."
 msgid_plural "%1$s %2$s moved to archive."
 msgstr[0] ""
@@ -1925,6 +1941,7 @@ msgstr[1] ""
 
 #. translators: 1: number of items, 2: post type label
 #: includes/admin/class-ph-admin.php:105
+#, php-format
 msgid "%1$s %2$s removed from archive."
 msgid_plural "%1$s %2$s removed from archive."
 msgstr[0] ""
@@ -1975,8 +1992,8 @@ msgstr ""
 #: includes/admin/views/html-contact-sales-meta-box.php:43
 #: includes/admin/views/html-contact-tenancies-meta-box.php:98
 #: includes/admin/views/html-contact-viewings-meta-box.php:40
-#: includes/class-ph-ajax.php:2650
 #: includes/class-ph-elementor.php:454
+#: includes/class-ph-emails.php:988
 #: includes/class-ph-post-types.php:582
 #: templates/account/applicant-viewings.php:30
 #: templates/account/applicant-viewings.php:82
@@ -2033,9 +2050,9 @@ msgstr ""
 #: includes/admin/views/html-property-tenancies-meta-box.php:100
 #: includes/admin/views/html-property-viewings-meta-box.php:42
 #: includes/admin/views/html-viewing-details-meta-box.php:14
-#: includes/class-ph-ajax.php:3759
-#: includes/class-ph-ajax.php:7400
-#: includes/class-ph-ajax.php:7757
+#: includes/class-ph-ajax.php:3635
+#: includes/class-ph-ajax.php:7276
+#: includes/class-ph-ajax.php:7633
 #: templates/account/owner-properties.php:28
 msgid "Status"
 msgstr ""
@@ -2051,7 +2068,7 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-actions.php:253
 #: includes/admin/views/html-contact-offers-meta-box.php:45
 #: includes/admin/views/html-property-offers-meta-box.php:44
-#: includes/class-ph-ajax.php:7462
+#: includes/class-ph-ajax.php:7338
 msgid "Offer Amount"
 msgstr ""
 
@@ -2066,7 +2083,7 @@ msgstr ""
 #: includes/admin/class-ph-admin.php:227
 #: includes/admin/views/html-contact-sales-meta-box.php:45
 #: includes/admin/views/html-property-sales-meta-box.php:44
-#: includes/class-ph-ajax.php:7780
+#: includes/class-ph-ajax.php:7656
 msgid "Sale Amount"
 msgstr ""
 
@@ -2104,6 +2121,7 @@ msgstr ""
 
 #. translators: %s: URL to plugin settings page where the Google Maps API key can be entered
 #: includes/admin/class-ph-admin.php:844
+#, php-format
 msgid "We noticed that you haven't entered a Google Maps API key. If wishing to display a map on your website it's recommended that you <a href=\"https://developers.google.com/maps/documentation/javascript/get-api-key\" target=\"_blank\">create one</a> and <a href=\"%s\">enter it</a>."
 msgstr ""
 
@@ -2132,8 +2150,8 @@ msgid "Contacts merged successfully"
 msgstr ""
 
 #: includes/admin/class-ph-admin.php:984
-#: includes/class-ph-ajax.php:241
-#: includes/class-ph-ajax.php:275
+#: includes/class-ph-ajax.php:242
+#: includes/class-ph-ajax.php:276
 msgid "Insufficient permissions."
 msgstr ""
 
@@ -2141,16 +2159,17 @@ msgstr ""
 msgid "never"
 msgstr ""
 
-#. translators: %s: human-readable time difference (e.g. "5 minutes")
 #. translators: %s: Elapsed time.
 #: includes/admin/ph-admin-functions.php:322
 #: includes/admin/views/html-display-notes.php:407
-#: includes/class-ph-ajax.php:2180
+#: includes/class-ph-ajax.php:2181
+#, php-format
 msgid "%s ago"
 msgstr ""
 
 #. translators: %s: human-readable time difference (e.g. "5 minutes")
 #: includes/admin/ph-admin-functions.php:330
+#, php-format
 msgid "in %s"
 msgstr ""
 
@@ -2182,7 +2201,7 @@ msgid "Owner / Landlord"
 msgstr ""
 
 #: includes/admin/post-types/class-ph-admin-cpt-appraisal.php:102
-#: includes/class-ph-ajax.php:3809
+#: includes/class-ph-ajax.php:3685
 msgid "Valued Price"
 msgstr ""
 
@@ -2243,6 +2262,7 @@ msgstr ""
 
 #. translators: %s: number of existing viewings
 #: includes/admin/post-types/class-ph-admin-cpt-enquiry.php:167
+#, php-format
 msgid "There are %s existing viewings for this applicant at this property."
 msgstr ""
 
@@ -2266,7 +2286,7 @@ msgstr ""
 #: includes/admin/views/html-viewing-actions.php:616
 #: includes/admin/views/html-viewing-actions.php:656
 #: includes/admin/views/html-viewing-actions.php:696
-#: includes/class-ph-ajax.php:4053
+#: includes/class-ph-ajax.php:3929
 msgid "Subject"
 msgstr ""
 
@@ -2321,7 +2341,7 @@ msgid "Date Due"
 msgstr ""
 
 #: includes/admin/post-types/class-ph-admin-cpt-offer.php:99
-#: includes/class-ph-ajax.php:7415
+#: includes/class-ph-ajax.php:7291
 msgid "Offer Date / Time"
 msgstr ""
 
@@ -2421,12 +2441,12 @@ msgid "Ref"
 msgstr ""
 
 #: includes/admin/post-types/class-ph-admin-cpt-property.php:530
-#: includes/class-ph-enquiry.php:195
+#: includes/class-ph-enquiry.php:217
 msgid "On The Market"
 msgstr ""
 
 #: includes/admin/post-types/class-ph-admin-cpt-property.php:534
-#: includes/class-ph-enquiry.php:199
+#: includes/class-ph-enquiry.php:221
 msgid "Not On The Market"
 msgstr ""
 
@@ -2439,7 +2459,7 @@ msgstr ""
 #: includes/admin/post-types/class-ph-admin-cpt-sale.php:99
 #: includes/admin/views/html-contact-sales-meta-box.php:42
 #: includes/admin/views/html-property-sales-meta-box.php:42
-#: includes/class-ph-ajax.php:7772
+#: includes/class-ph-ajax.php:7648
 msgid "Sale Date"
 msgstr ""
 
@@ -2473,6 +2493,7 @@ msgstr ""
 
 #. translators: %s: viewing number (e.g. 1, 2, 3)
 #: includes/admin/post-types/class-ph-admin-cpt-viewing.php:90
+#, php-format
 msgid "This is viewing number %s for this applicant at this property."
 msgstr ""
 
@@ -2539,11 +2560,13 @@ msgstr ""
 
 #. translators: %s: singular post type label
 #: includes/admin/post-types/class-ph-admin-cpt.php:45
+#, php-format
 msgid "Insert into %s"
 msgstr ""
 
 #. translators: %s: singular post type label
 #: includes/admin/post-types/class-ph-admin-cpt.php:51
+#, php-format
 msgid "Uploaded to this %s"
 msgstr ""
 
@@ -3288,18 +3311,18 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-contact-actions.php:274
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-actions.php:273
 #: includes/admin/views/html-viewing-actions.php:471
-#: includes/class-ph-ajax.php:4033
-#: includes/class-ph-ajax.php:7496
-#: includes/class-ph-ajax.php:7814
+#: includes/class-ph-ajax.php:3909
+#: includes/class-ph-ajax.php:7372
+#: includes/class-ph-ajax.php:7690
 msgid "Back To Actions"
 msgstr ""
 
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-contact-actions.php:297
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-actions.php:101
 #: includes/admin/views/html-viewing-actions.php:457
-#: includes/class-ph-ajax.php:4019
-#: includes/class-ph-ajax.php:7582
-#: includes/class-ph-ajax.php:7872
+#: includes/class-ph-ajax.php:3895
+#: includes/class-ph-ajax.php:7458
+#: includes/class-ph-ajax.php:7761
 msgid "No actions to display"
 msgstr ""
 
@@ -3399,6 +3422,7 @@ msgstr ""
 
 #. translators: %s: Applicant department.
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-contact-relationships.php:182
+#, php-format
 msgid "%s Applicant"
 msgstr ""
 
@@ -3412,7 +3436,6 @@ msgstr ""
 
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-contact-relationships.php:243
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-marketing.php:34
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:293
 #: includes/admin/views/html-bulk-edit-property.php:19
 #: templates/account/owner-properties.php:85
 msgid "On Market"
@@ -3441,7 +3464,6 @@ msgid "Match Price Range"
 msgstr ""
 
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-contact-relationships.php:471
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:381
 #: includes/admin/settings/class-ph-settings-features.php:244
 msgid "Update"
 msgstr ""
@@ -3458,8 +3480,8 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-commercial-details.php:256
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-residential-lettings-details.php:80
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-details.php:178
-#: includes/class-ph-ajax.php:3829
-#: includes/class-ph-ajax.php:4148
+#: includes/class-ph-ajax.php:3705
+#: includes/class-ph-ajax.php:4024
 msgid "Per Week"
 msgstr ""
 
@@ -3467,8 +3489,8 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-commercial-details.php:257
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-residential-lettings-details.php:81
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-details.php:179
-#: includes/class-ph-ajax.php:3830
-#: includes/class-ph-ajax.php:4149
+#: includes/class-ph-ajax.php:3706
+#: includes/class-ph-ajax.php:4025
 msgid "Per Calendar Month"
 msgstr ""
 
@@ -3476,8 +3498,8 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-commercial-details.php:258
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-residential-lettings-details.php:82
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-details.php:180
-#: includes/class-ph-ajax.php:3831
-#: includes/class-ph-ajax.php:4150
+#: includes/class-ph-ajax.php:3707
+#: includes/class-ph-ajax.php:4026
 msgid "Per Quarter"
 msgstr ""
 
@@ -3485,8 +3507,8 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-commercial-details.php:259
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-residential-lettings-details.php:83
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-tenancy-details.php:181
-#: includes/class-ph-ajax.php:3832
-#: includes/class-ph-ajax.php:4151
+#: includes/class-ph-ajax.php:3708
+#: includes/class-ph-ajax.php:4027
 msgid "Per Annum"
 msgstr ""
 
@@ -3575,7 +3597,7 @@ msgstr ""
 #: includes/admin/views/html-viewing-actions.php:624
 #: includes/admin/views/html-viewing-actions.php:664
 #: includes/admin/views/html-viewing-actions.php:704
-#: includes/class-ph-ajax.php:4061
+#: includes/class-ph-ajax.php:3937
 msgid "Body"
 msgstr ""
 
@@ -3774,8 +3796,8 @@ msgstr ""
 
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-commercial-details.php:255
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-residential-lettings-details.php:78
-#: includes/class-ph-ajax.php:3827
-#: includes/class-ph-ajax.php:4146
+#: includes/class-ph-ajax.php:3703
+#: includes/class-ph-ajax.php:4022
 msgid "Per Day"
 msgstr ""
 
@@ -3892,8 +3914,6 @@ msgstr ""
 #: includes/bricks-builder-widgets/property-epcs.php:65
 #: includes/bricks-builder-widgets/property-epcs.php:83
 #: includes/bricks-builder-widgets/property-epcs.php:87
-#: includes/divi-5/includes/modules/PropertyEpcs/PropertyEpcs.php:55
-#: includes/divi-5/includes/modules/PropertyEpcsLink/PropertyEpcsLink.php:23
 #: includes/divi-widgets/property-epcs.php:43
 #: includes/divi-widgets/property-epcs.php:61
 #: includes/divi-widgets/property-epcs.php:65
@@ -3917,6 +3937,7 @@ msgstr ""
 
 #. translators: %s: URL to settings page
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-features.php:100
+#, php-format
 msgid "No features available to choose from. These can be edited in the <a href=\"%s\" target=\"_blank\">settings area</a>."
 msgstr ""
 
@@ -4005,77 +4026,78 @@ msgstr ""
 msgid "sewerage type"
 msgstr ""
 
-#. translators: %s: Utility name.
 #. translators: %s: Field label.
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:96
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:166
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:95
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:164
 #: includes/class-ph-additional-fields.php:375
+#, php-format
 msgid "Select %s"
 msgstr ""
 
 #. translators: %s: utility type (e.g. "gas type", "electricity type")
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:134
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:204
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:133
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:202
+#, php-format
 msgid "Enter other %s"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:142
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:141
 #: templates/single-property/material-information.php:24
 msgid "Accessibility"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:145
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:144
 msgid "accessibility features"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:212
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:216
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:210
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:214
 #: templates/single-property/material-information.php:25
 msgid "Restrictions"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:217
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:215
 msgid "Select restrictions"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:250
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:248
 msgid "Enter other restrictions"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:255
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:259
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:253
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:257
 msgid "Rights and easements"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:260
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:258
 msgid "Select rights and easements"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:293
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:291
 msgid "Enter other rights and easements"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:298
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:296
 msgid "Flood risk"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:302
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:300
 msgid "Flooded in last 5 years?"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:312
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:310
 msgid "Flooding Source"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:313
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:311
 msgid "Select flood source"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:346
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:344
 msgid "Enter other flood sources"
 msgstr ""
 
-#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:353
+#: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-material-information.php:351
 msgid "Are there flood defences?"
 msgstr ""
 
@@ -4116,8 +4138,8 @@ msgid "Add Photos"
 msgstr ""
 
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-residential-lettings-details.php:79
-#: includes/class-ph-ajax.php:3828
-#: includes/class-ph-ajax.php:4147
+#: includes/class-ph-ajax.php:3704
+#: includes/class-ph-ajax.php:4023
 msgid "Per Person Per Week"
 msgstr ""
 
@@ -4205,7 +4227,6 @@ msgstr ""
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-virtual-tours.php:51
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-property-virtual-tours.php:74
 #: includes/class-ph-property.php:273
-#: includes/divi-5/includes/modules/PropertyVirtualToursLink/PropertyVirtualToursLink.php:23
 #: includes/elementor-widgets/property-tabbed-details.php:79
 msgid "Virtual Tour"
 msgstr ""
@@ -4312,137 +4333,6 @@ msgstr ""
 
 #: includes/admin/post-types/meta-boxes/class-ph-meta-box-viewing-property.php:188
 msgid "Loading..."
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:277
-msgid "1. Appraisals"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:278
-msgid "Prospective instructions from booking through to an outcome."
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:281
-msgid "Awaiting Outcome"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:289
-msgid "2. Instructions"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:290
-msgid "Residential sales properties currently held in Property Hive."
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:292
-msgid "Total Instructions"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:294
-msgid "Off Market"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:298
-msgid "3. Offers"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:299
-msgid "Offers received against residential sales instructions."
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:302
-#: includes/ph-core-functions.php:342
-#: includes/ph-formatting-functions.php:144
-msgid "Accepted"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:303
-#: includes/ph-core-functions.php:343
-#: includes/ph-formatting-functions.php:145
-msgid "Declined"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:304
-msgid "Withdrawn"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:308
-msgid "4. Sales Progression"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:309
-msgid "Agreed sales moving towards exchange and completion."
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:311
-msgid "Sale Agreed"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:312
-#: includes/ph-core-functions.php:354
-#: includes/ph-formatting-functions.php:147
-msgid "Exchanged"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:313
-#: includes/ph-core-functions.php:355
-#: includes/ph-formatting-functions.php:148
-msgid "Completed"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:314
-#: includes/ph-core-functions.php:356
-#: includes/ph-formatting-functions.php:149
-msgid "Fallen Through"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:348
-msgid "Sales Pipeline"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:349
-msgid "A current snapshot of the residential sales journey from appraisal to completion."
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:388
-msgid "Appraisal success rate"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:392
-msgid "Instructions with an offer"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:396
-msgid "Active sales agreed value"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:400
-msgid "Fall-through rate"
-msgstr ""
-
-#: includes/admin/reports/class-ph-report-sales-pipeline.php:414
-msgid "This report is a live status snapshot. Completed and unsuccessful outcomes are historical totals, while the other figures show records currently at each stage."
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-add-ons.php:27
-#: includes/admin/settings/class-ph-settings-add-ons.php:47
-msgid "Add Ons"
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-add-ons.php:134
-msgid "View Add On"
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-add-ons.php:146
-msgid "No add ons are currently available for Property Hive. As add ons become available they will appear here. Please check back soon."
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-add-ons.php:151
-msgid "Unable to retrieve list of add-ons. Please visit the Property Hive add ons page to view a full list of add ons available."
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-add-ons.php:153
-msgid "Browse All Add Ons"
 msgstr ""
 
 #: includes/admin/settings/class-ph-settings-custom-fields.php:35
@@ -4720,7 +4610,7 @@ msgstr ""
 #: includes/admin/settings/class-ph-settings-offices.php:225
 #: includes/admin/settings/class-ph-settings-offices.php:493
 #: includes/admin/views/html-display-notes.php:424
-#: includes/class-ph-ajax.php:2182
+#: includes/class-ph-ajax.php:2183
 msgid "Delete"
 msgstr ""
 
@@ -5643,7 +5533,7 @@ msgid "CAPTCHA"
 msgstr ""
 
 #: includes/admin/settings/class-ph-settings-general.php:53
-#: includes/admin/settings/class-ph-settings-general.php:653
+#: includes/admin/settings/class-ph-settings-general.php:654
 msgid "Text Substitution"
 msgstr ""
 
@@ -5786,310 +5676,312 @@ msgstr ""
 msgid "Mapbox Public Access Token"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:402
+#. translators: 1: Mapbox account URL, 2: Mapbox terms of service URL.
+#: includes/admin/settings/class-ph-settings-general.php:403
+#, php-format
 msgid "Enter a public access token from your own active Mapbox account. By configuring Mapbox, you are responsible for ensuring that your use, including production use for real-estate websites, is permitted by your Mapbox plan and complies with the Mapbox Terms of Service. Additional commercial licensing or charges may apply. Do not enter a secret token here. <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Mapbox account</a> | <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Mapbox terms</a>."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:413
+#: includes/admin/settings/class-ph-settings-general.php:414
 msgid "Geocoding Provider"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:426
+#: includes/admin/settings/class-ph-settings-general.php:427
 msgid "Note: OSM is an open source project maintained by volunteers and the geocoding results returned are reliant on the data sets available. If you find some addresses/search terms don't return results this is likely the issue, as opposed to it being an issue with Property Hive."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:433
+#: includes/admin/settings/class-ph-settings-general.php:434
 msgid "Google Maps Geocoding API Key"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:436
-#: includes/admin/settings/class-ph-settings-general.php:443
+#: includes/admin/settings/class-ph-settings-general.php:437
+#: includes/admin/settings/class-ph-settings-general.php:444
 msgid "If you have referer restrictions applied to the main API key entered then server side geocoding requests will be blocked. To get around this you can setup a separate API key specifically for geocoding and enter it here, with IP restrictions applied instead if required.<br>More about this can be found <a href=\"https://docs.wp-property-hive.com/user-guide/maps-co-ordinates-and-geocoding/\" target=\"_blank\">here</a>."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:440
+#: includes/admin/settings/class-ph-settings-general.php:441
 msgid "Mapbox Geocoding API Key"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:461
+#: includes/admin/settings/class-ph-settings-general.php:462
 msgid "Property Media Storage"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:464
+#: includes/admin/settings/class-ph-settings-general.php:465
 msgid "Images Stored As"
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-general.php:469
-#: includes/admin/settings/class-ph-settings-general.php:481
-#: includes/admin/settings/class-ph-settings-general.php:493
-#: includes/admin/settings/class-ph-settings-general.php:505
-msgid "Media Files"
 msgstr ""
 
 #: includes/admin/settings/class-ph-settings-general.php:470
 #: includes/admin/settings/class-ph-settings-general.php:482
 #: includes/admin/settings/class-ph-settings-general.php:494
 #: includes/admin/settings/class-ph-settings-general.php:506
+msgid "Media Files"
+msgstr ""
+
+#: includes/admin/settings/class-ph-settings-general.php:471
+#: includes/admin/settings/class-ph-settings-general.php:483
+#: includes/admin/settings/class-ph-settings-general.php:495
+#: includes/admin/settings/class-ph-settings-general.php:507
 msgid "URLs"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:476
+#: includes/admin/settings/class-ph-settings-general.php:477
 msgid "Floorplans Stored As"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:488
+#: includes/admin/settings/class-ph-settings-general.php:489
 msgid "Brochures Stored As"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:500
+#: includes/admin/settings/class-ph-settings-general.php:501
 msgid "EPCs Stored As"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:527
+#: includes/admin/settings/class-ph-settings-general.php:528
 msgid "GDPR Settings"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:530
+#: includes/admin/settings/class-ph-settings-general.php:531
 msgid "Store Property Enquiries"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:534
+#: includes/admin/settings/class-ph-settings-general.php:535
 msgid "If using the default property enquiry form that comes with Property Hive, select this option if enquiries should be saved in the 'Enquiries' section of Property Hive. Note that regardless of whether this is ticked or not, the enquiry will still be sent via email. This option simply determines whether we save it to the database or not."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:538
+#: includes/admin/settings/class-ph-settings-general.php:539
 msgid "Property Enquiry Form Disclaimer"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:541
+#: includes/admin/settings/class-ph-settings-general.php:542
 msgid "Add disclaimer text, including a link to a privacy policy, that will appear on the property enquiry form."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:545
+#: includes/admin/settings/class-ph-settings-general.php:546
 msgid "Applicant Registration Form Disclaimer"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:548
+#: includes/admin/settings/class-ph-settings-general.php:549
 msgid "Add disclaimer text, including a link to a privacy policy, that will appear on the applicant registration form."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:565
+#: includes/admin/settings/class-ph-settings-general.php:566
 msgid "CAPTCHA Settings"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:565
+#: includes/admin/settings/class-ph-settings-general.php:566
 msgid "Prevent spam and bots on forms provided by Property Hive by signing up to a CAPTCHA service and entering the details below.<br><br>When enabled, a CAPTCHA will be added to the register, property enquiry and send to friend forms."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:568
+#: includes/admin/settings/class-ph-settings-general.php:569
 msgid "CAPTCHA service"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:572
+#: includes/admin/settings/class-ph-settings-general.php:573
 #: includes/elementor-widgets/property-images.php:69
 #: includes/ph-property-functions.php:681
 msgid "None"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:573
+#: includes/admin/settings/class-ph-settings-general.php:574
 msgid "Google reCaptcha v2"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:574
+#: includes/admin/settings/class-ph-settings-general.php:575
 msgid "Google reCaptcha v3"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:575
+#: includes/admin/settings/class-ph-settings-general.php:576
 msgid "hCaptcha"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:576
+#: includes/admin/settings/class-ph-settings-general.php:577
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:581
+#: includes/admin/settings/class-ph-settings-general.php:582
 msgid "Site Key"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:587
+#: includes/admin/settings/class-ph-settings-general.php:588
 msgid "Secret"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:593
+#: includes/admin/settings/class-ph-settings-general.php:594
 msgid "Score Threshold"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:597
+#: includes/admin/settings/class-ph-settings-general.php:598
 msgid "Set the minimum score required to pass reCAPTCHA v3 verification (between 0 and 1). Lower values allow more submissions through but increase spam risk."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:724
+#: includes/admin/settings/class-ph-settings-general.php:725
 msgid "Property Options"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:727
+#: includes/admin/settings/class-ph-settings-general.php:728
 msgid "Search By Address Should"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:732
+#: includes/admin/settings/class-ph-settings-general.php:733
 msgid "Match Keyword Exactly"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:733
+#: includes/admin/settings/class-ph-settings-general.php:734
 msgid "Perform Loose Search"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:734
+#: includes/admin/settings/class-ph-settings-general.php:735
 msgid "Search Within Location Perimeter"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:736
+#: includes/admin/settings/class-ph-settings-general.php:737
 msgid "Applicable if you allow users to search by entering a location. If 'Match Keyword Exactly' is selected a search for 'Walton' would not return properties in 'Walton On Thames', but would prevent properties in 'Lincolnshire' appearing when searching for 'Lincoln'. 'Perform Loose Search' would do the opposite. 'Search Within Location Perimeter' will make an API request to Nominatim to get the perimeter of the entered location and will search within the returned polygon."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:740
+#: includes/admin/settings/class-ph-settings-general.php:741
 msgid "Commercial Display In Search Results"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:746
+#: includes/admin/settings/class-ph-settings-general.php:747
 msgid "Display top level properties and units"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:747
+#: includes/admin/settings/class-ph-settings-general.php:748
 msgid "Display top level properties only"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:748
+#: includes/admin/settings/class-ph-settings-general.php:749
 msgid "Display top level properties only but units as well if matching filters"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:753
+#: includes/admin/settings/class-ph-settings-general.php:754
 msgid "When An Off Market Property URL Is Viewed"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:759
+#: includes/admin/settings/class-ph-settings-general.php:760
 msgid "Still show the property details"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:760
+#: includes/admin/settings/class-ph-settings-general.php:761
 msgid "Do a 301 redirect to the search results page"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:762
+#: includes/admin/settings/class-ph-settings-general.php:763
 msgid "If 301 redirect is selected, this will only apply to non-logged in users"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:766
+#: includes/admin/settings/class-ph-settings-general.php:767
 msgid "When Entering Features"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:770
+#: includes/admin/settings/class-ph-settings-general.php:771
 msgid "Allow Features To Be Freetyped"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:771
-#: includes/admin/settings/class-ph-settings-general.php:864
+#: includes/admin/settings/class-ph-settings-general.php:772
+#: includes/admin/settings/class-ph-settings-general.php:865
 msgid "Select From A Predefined List (Editable from 'Custom Fields')"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:776
+#: includes/admin/settings/class-ph-settings-general.php:777
 msgid "Enable Auto-Incremental Reference Numbers"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:779
+#: includes/admin/settings/class-ph-settings-general.php:780
 msgid "Will prefill the property reference with an auto-incremental number when adding a new property"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:783
+#: includes/admin/settings/class-ph-settings-general.php:784
 msgid "Next Incremental Reference Number"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:791
+#: includes/admin/settings/class-ph-settings-general.php:792
 msgid "Applicant Options"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:794
+#: includes/admin/settings/class-ph-settings-general.php:795
 msgid "Allow Applicants To Login and Manage Account"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:797
+#: includes/admin/settings/class-ph-settings-general.php:798
 msgid "Applicable when you allow users to register on a form using the [applicant_registration_form] shortcode.<br><br>Selecting this will allow applicants to create a password when registering, then login to manage their details and requirements. They will be created as a WordPress user with 'Property Hive Contact' role.<br><br>If unticked applicants will still be able to register and they'll go into Property Hive as an applicant, they just won't be able to login at a later date."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:801
+#: includes/admin/settings/class-ph-settings-general.php:802
 msgid "Send Email When Applicant Registers"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:804
+#: includes/admin/settings/class-ph-settings-general.php:805
 msgid "Choose whether an email should be sent alerting you to the fact someone has registered. The email will be sent to the chosen office. Offices can be managed click selecting the 'Offices' tab above."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:808
+#: includes/admin/settings/class-ph-settings-general.php:809
 msgid "My Account Page"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:813
+#: includes/admin/settings/class-ph-settings-general.php:814
 msgid "This page should contain the [propertyhive_my_account] shortcode"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:817
+#: includes/admin/settings/class-ph-settings-general.php:818
 msgid "Applicant Login Page"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:822
+#: includes/admin/settings/class-ph-settings-general.php:823
 msgid "This page should contain the [propertyhive_login_form] shortcode"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:826
+#: includes/admin/settings/class-ph-settings-general.php:827
 msgid "Applicant Reset Password Page"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:831
+#: includes/admin/settings/class-ph-settings-general.php:832
 msgid "This page should contain the [propertyhive_reset_password_form] shortcode"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:835
+#: includes/admin/settings/class-ph-settings-general.php:836
 msgid "Applicant Registration Page"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:840
+#: includes/admin/settings/class-ph-settings-general.php:841
 msgid "This page should contain the [applicant_registration_form] shortcode"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:844
+#: includes/admin/settings/class-ph-settings-general.php:845
 msgid "Match Price Range % (Lower)"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:848
+#: includes/admin/settings/class-ph-settings-general.php:849
 msgid "When a maximum price is entered against an applicants requirements we create a 'Match Price Range' which determines the price of properties that would get matched to the applicant.<br>We do this because you:<br>a) Wouldn't want to send them properties that were way below their specified maximum price and<br>b) Would probably want to send them properties which are slightly just over the price specified as, if the perfect property came along, a lot of people would actually be able to increase their maximum.<br>These settings determine the % above and below the maximum price entered that the 'Match Price Range' will default to per applicant.<br>For example, if the maximum price entered was &pound;500,000, the lower setting was 20% and the higher setting was 5%, the applicant would actually match to properties that were priced &pound;400,000 - &pound;525,000.<br>This price range can be overwritten on a per-applicant basis, or disabled completely by leaving these settings empty.<br>Note that this currently only applies to applicants looking for sales properties and changing this value at a later date will only effect applicants that don't already have a match price range set."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:852
+#: includes/admin/settings/class-ph-settings-general.php:853
 msgid "Match Price Range % (Higher)"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:859
+#: includes/admin/settings/class-ph-settings-general.php:860
 msgid "When Selecting Applicant Locations"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:863
+#: includes/admin/settings/class-ph-settings-general.php:864
 msgid "Allow Locations To Be Freetyped"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:866
+#: includes/admin/settings/class-ph-settings-general.php:867
 msgid "When this setting is changed, locations selected using the other method will no longer be used for matching"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:871
+#: includes/admin/settings/class-ph-settings-general.php:872
 msgid "Improve Property Hive"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:874
+#: includes/admin/settings/class-ph-settings-general.php:875
 msgid "Usage Data Sharing"
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-general.php:878
-msgid "Help improve Property Hive by periodically sending us non-sensitive plugin data. Untick this option to opt-out. <a href=\"https://docs.wp-property-hive.com/user-guide/share-usage-data/\" target=\"_blank\">Learn more</a>"
+#: includes/admin/settings/class-ph-settings-general.php:879
+msgid "Share optional usage data with Property Hive to help improve the plugin, including your website URL, administrator email address, active plugins, system information, integration details and usage statistics. Consent is withdrawable at any time by unticking this box and saving. Limited data for licence verification may still be sent when a licence key is entered or a premium add-on is active. <a href=\"https://docs.wp-property-hive.com/user-guide/share-usage-data/\" target=\"_blank\">Learn more</a>"
 msgstr ""
 
 #: includes/admin/settings/class-ph-settings-licenses.php:64
@@ -6102,6 +5994,7 @@ msgstr ""
 
 #. translators: %s: License expiry date.
 #: includes/admin/settings/class-ph-settings-licenses.php:84
+#, php-format
 msgid "License expired on %s"
 msgstr ""
 
@@ -6142,11 +6035,13 @@ msgstr ""
 
 #. translators: %s: URL to the support page
 #: includes/admin/settings/class-ph-settings-licenses.php:182
+#, php-format
 msgid "To switch your existing license key over to the new pricing model, please <a href=\"%s\">get in touch</a>."
 msgstr ""
 
 #. translators: 1: URL to the pricing page, 2: optional message shown to legacy license holders
 #: includes/admin/settings/class-ph-settings-licenses.php:192
+#, php-format
 msgid ""
 "<p>If you purchased a license key prior to 16th October 2023, you can enter it here to benefit from updates to any existing add-ons you've purchased.</p>\n"
 "\t\t\t\t\t<p>We've since moved to a new and improved <a href=\"%1$s\" target=\"_blank\">pro pricing model</a> that is more cost effective for you and gives access to more features.</p>\n"
@@ -6175,47 +6070,47 @@ msgstr ""
 msgid "Invalid license settings."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:259
+#: includes/admin/settings/class-ph-settings-licenses.php:260
 msgid "Invalid license operation."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:265
+#: includes/admin/settings/class-ph-settings-licenses.php:266
 msgid "No saved license key to deactivate."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:277
+#: includes/admin/settings/class-ph-settings-licenses.php:278
 msgid "The license was deactivated but the saved key could not be removed. Please retry or contact support."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:281
+#: includes/admin/settings/class-ph-settings-licenses.php:282
 msgid "License key deactivated and removed from this site."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:287
+#: includes/admin/settings/class-ph-settings-licenses.php:288
 msgid "The saved license key could not be removed."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:293
+#: includes/admin/settings/class-ph-settings-licenses.php:294
 msgid "License key removed from this site."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:297
+#: includes/admin/settings/class-ph-settings-licenses.php:298
 msgid "Please enter a license key."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:316
+#: includes/admin/settings/class-ph-settings-licenses.php:317
 msgid "The license key could not be saved. No activation was requested."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:327
+#: includes/admin/settings/class-ph-settings-licenses.php:328
 msgid "License key activated successfully."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:334
+#: includes/admin/settings/class-ph-settings-licenses.php:335
 msgid "The license key could not be saved."
 msgstr ""
 
-#: includes/admin/settings/class-ph-settings-licenses.php:353
+#: includes/admin/settings/class-ph-settings-licenses.php:365
 msgid "The license operation failed. Please try again or contact support."
 msgstr ""
 
@@ -6238,11 +6133,13 @@ msgstr ""
 
 #. translators: %s: department (e.g. Sales, Lettings, Commercial)
 #: includes/admin/settings/class-ph-settings-offices.php:162
+#, php-format
 msgid "Telephone Number (%s)"
 msgstr ""
 
 #. translators: %s: department (e.g. Sales, Lettings, Commercial)
 #: includes/admin/settings/class-ph-settings-offices.php:175
+#, php-format
 msgid "Email Address (%s)"
 msgstr ""
 
@@ -6293,34 +6190,6 @@ msgstr ""
 
 #: includes/admin/settings/class-ph-settings-offices.php:577
 msgid "Office details updated successfully"
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-template-assistant.php:28
-msgid "Template Assistant"
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-template-assistant.php:84
-msgid "Read more"
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-template-assistant.php:97
-msgid "Now found in 'Property Hive > Settings > Frontend > Search Results'."
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-template-assistant.php:107
-msgid "Now found in 'Property Hive > Settings > Frontend > Search Forms'."
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-template-assistant.php:117
-msgid "Now found in 'Property Hive > Settings > Frontend > Flags'."
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-template-assistant.php:127
-msgid "Now found in 'Property Hive > Settings > Field Manager > Additional Fields'."
-msgstr ""
-
-#: includes/admin/settings/class-ph-settings-template-assistant.php:137
-msgid "Now found in 'Property Hive > Settings > General > Text Substitution'."
 msgstr ""
 
 #: includes/admin/views/html-admin-matching-applicants-email.php:21
@@ -6458,10 +6327,10 @@ msgstr ""
 msgid "failed"
 msgstr ""
 
-#. translators: %s: author name
 #. translators: %s: Note author.
 #: includes/admin/views/html-display-notes.php:416
-#: includes/class-ph-ajax.php:2181
+#: includes/class-ph-ajax.php:2182
+#, php-format
 msgid "by %s"
 msgstr ""
 
@@ -6475,6 +6344,7 @@ msgstr ""
 
 #. translators: %s: linked post type label, for example "Property"
 #: includes/admin/views/html-display-notes.php:435
+#, php-format
 msgid "Note originally entered on %s"
 msgstr ""
 
@@ -6505,6 +6375,7 @@ msgstr ""
 
 #. translators: %s: Key date description.
 #: includes/admin/views/html-key-dates-quick-edit.php:152
+#, php-format
 msgid "Book Next %s?"
 msgstr ""
 
@@ -6535,29 +6406,29 @@ msgstr ""
 
 #: includes/admin/views/html-viewing-actions.php:101
 #: includes/admin/views/html-viewing-actions.php:113
-#: includes/class-ph-ajax.php:3900
-#: includes/class-ph-ajax.php:3910
+#: includes/class-ph-ajax.php:3776
+#: includes/class-ph-ajax.php:3786
 msgid "Email Landlord Booking Confirmation"
 msgstr ""
 
 #: includes/admin/views/html-viewing-actions.php:101
 #: includes/admin/views/html-viewing-actions.php:113
-#: includes/class-ph-ajax.php:3900
-#: includes/class-ph-ajax.php:3910
+#: includes/class-ph-ajax.php:3776
+#: includes/class-ph-ajax.php:3786
 msgid "Email Owner Booking Confirmation"
 msgstr ""
 
 #: includes/admin/views/html-viewing-actions.php:101
 #: includes/admin/views/html-viewing-actions.php:113
-#: includes/class-ph-ajax.php:3900
-#: includes/class-ph-ajax.php:3910
+#: includes/class-ph-ajax.php:3776
+#: includes/class-ph-ajax.php:3786
 msgid "Re-Email Landlord Booking Confirmation"
 msgstr ""
 
 #: includes/admin/views/html-viewing-actions.php:101
 #: includes/admin/views/html-viewing-actions.php:113
-#: includes/class-ph-ajax.php:3900
-#: includes/class-ph-ajax.php:3910
+#: includes/class-ph-ajax.php:3776
+#: includes/class-ph-ajax.php:3786
 msgid "Re-Email Owner Booking Confirmation"
 msgstr ""
 
@@ -6644,8 +6515,8 @@ msgid "Re-Email Negotiator Cancellation Notification"
 msgstr ""
 
 #: includes/admin/views/html-viewing-actions.php:442
-#: includes/class-ph-ajax.php:4006
-#: includes/class-ph-ajax.php:7569
+#: includes/class-ph-ajax.php:3882
+#: includes/class-ph-ajax.php:7445
 msgid "Revert To Pending"
 msgstr ""
 
@@ -6664,15 +6535,15 @@ msgstr ""
 #: includes/admin/views/html-viewing-actions.php:639
 #: includes/admin/views/html-viewing-actions.php:679
 #: includes/admin/views/html-viewing-actions.php:719
-#: includes/class-ph-ajax.php:4068
+#: includes/class-ph-ajax.php:3944
 msgid "Send"
 msgstr ""
 
 #: includes/admin/views/html-viewing-actions.php:734
 #: includes/admin/views/html-viewing-details-meta-box.php:53
 #: includes/admin/views/html-viewing-details-meta-box.php:72
-#: includes/class-ph-ajax.php:3769
-#: includes/class-ph-ajax.php:4083
+#: includes/class-ph-ajax.php:3645
+#: includes/class-ph-ajax.php:3959
 #: templates/account/applicant-viewings.php:52
 #: templates/account/applicant-viewings.php:104
 #: templates/account/owner-viewings.php:52
@@ -6692,8 +6563,8 @@ msgid "If checked, the reason for cancellation entered will be visible to applic
 msgstr ""
 
 #: includes/admin/views/html-viewing-actions.php:748
-#: includes/class-ph-ajax.php:4090
-#: includes/class-ph-ajax.php:4158
+#: includes/class-ph-ajax.php:3966
+#: includes/class-ph-ajax.php:4034
 msgid "Save"
 msgstr ""
 
@@ -7373,7 +7244,6 @@ msgid "Property Bedrooms"
 msgstr ""
 
 #: includes/avada-widgets/property-brochures-link-shortcode.php:18
-#: includes/divi-5/includes/modules/PropertyBrochuresLink/PropertyBrochuresLink.php:23
 #: includes/elementor-widgets/property-tabbed-details.php:713
 #: includes/elementor-widgets/property-tabbed-details.php:735
 #: includes/ph-template-functions.php:1028
@@ -7407,7 +7277,6 @@ msgstr ""
 
 #: includes/avada-widgets/property-embedded-virtual-tours-shortcode.php:37
 #: includes/bricks-builder-widgets/property-embedded-virtual-tours.php:69
-#: includes/divi-5/includes/modules/PropertyEmbeddedVirtualTours/PropertyEmbeddedVirtualTours.php:32
 #: includes/divi-widgets/property-embedded-virtual-tours.php:42
 #: includes/elementor-widgets/property-embedded-virtual-tours.php:34
 #: includes/elementor-widgets/property-embedded-virtual-tours.php:124
@@ -7462,7 +7331,6 @@ msgstr ""
 #: includes/avada-widgets/property-enquiry-form-link-shortcode.php:61
 #: includes/bricks-builder-widgets/property-enquiry-form-link.php:59
 #: includes/bricks-builder-widgets/property-enquiry-form-link.php:64
-#: includes/divi-5/includes/modules/PropertyEnquiryFormLink/PropertyEnquiryFormLink.php:23
 #: includes/divi-widgets/property-enquiry-form-link.php:36
 #: includes/divi-widgets/property-enquiry-form-link.php:41
 #: includes/elementor-widgets/property-enquiry-form-link.php:184
@@ -7498,7 +7366,6 @@ msgstr ""
 #: includes/bricks-builder-widgets/property-epcs-link.php:98
 #: includes/bricks-builder-widgets/property-epcs.php:19
 #: includes/bricks-builder-widgets/property-epcs.php:77
-#: includes/divi-5/includes/modules/PropertyEpcs/PropertyEpcs.php:37
 #: includes/divi-widgets/property-epcs-link.php:57
 #: includes/divi-widgets/property-epcs-link.php:62
 #: includes/divi-widgets/property-epcs-link.php:76
@@ -7534,7 +7401,6 @@ msgstr ""
 #: includes/bricks-builder-widgets/property-floorplans.php:19
 #: includes/bricks-builder-widgets/property-floorplans.php:65
 #: includes/bricks-builder-widgets/property-floorplans.php:83
-#: includes/divi-5/includes/modules/PropertyFloorplans/PropertyFloorplans.php:37
 #: includes/divi-widgets/property-floorplans-link.php:46
 #: includes/divi-widgets/property-floorplans-link.php:60
 #: includes/divi-widgets/property-floorplans.php:43
@@ -7555,8 +7421,6 @@ msgstr ""
 
 #: includes/avada-widgets/property-floorplans-shortcode.php:65
 #: includes/bricks-builder-widgets/property-floorplans.php:93
-#: includes/divi-5/includes/modules/PropertyFloorplans/PropertyFloorplans.php:55
-#: includes/divi-5/includes/modules/PropertyFloorplansLink/PropertyFloorplansLink.php:23
 #: includes/divi-widgets/property-floorplans.php:71
 #: includes/elementor-widgets/property-floorplans.php:141
 #: includes/elementor-widgets/property-tabbed-details.php:691
@@ -7937,11 +7801,11 @@ msgstr ""
 #. translators: %d: number of images (1, 2, 3 etc)
 #: includes/bricks-builder-widgets/property-gallery.php:295
 #: includes/bricks-builder-widgets/property-gallery.php:305
-#: includes/divi-5/includes/modules/PropertyGallery/PropertyGallery.php:48
 #: includes/divi-widgets/property-gallery.php:273
 #: includes/divi-widgets/property-gallery.php:283
 #: includes/elementor-widgets/property-gallery.php:326
 #: includes/elementor-widgets/property-gallery.php:336
+#, php-format
 msgid "See all %d images"
 msgstr ""
 
@@ -7983,7 +7847,6 @@ msgstr ""
 #: includes/bricks-builder-widgets/property-map-link.php:83
 #: includes/bricks-builder-widgets/property-map-link.php:88
 #: includes/bricks-builder-widgets/property-map-link.php:102
-#: includes/divi-5/includes/modules/PropertyMapLink/PropertyMapLink.php:25
 #: includes/divi-widgets/property-map-link.php:58
 #: includes/divi-widgets/property-map-link.php:63
 #: includes/divi-widgets/property-map-link.php:77
@@ -8080,8 +7943,8 @@ msgstr ""
 #: includes/class-ph-address-keyword-polygon.php:56
 #: includes/class-ph-emails.php:48
 #: includes/class-ph-emails.php:57
-#: includes/class-ph-licenses.php:50
-#: includes/class-ph-licenses.php:59
+#: includes/class-ph-licenses.php:53
+#: includes/class-ph-licenses.php:62
 #: includes/class-ph-rest-api.php:73
 #: includes/class-ph-rest-api.php:82
 #: propertyhive.php:103
@@ -8105,433 +7968,435 @@ msgstr ""
 msgid "The AI service could not complete the request."
 msgstr ""
 
-#: includes/class-ph-ajax.php:189
+#: includes/class-ph-ajax.php:190
 msgid "Invalid security token. Please reload the page and try again."
 msgstr ""
 
-#: includes/class-ph-ajax.php:207
-#: includes/class-ph-ajax.php:2274
-#: includes/class-ph-ajax.php:2296
-#: includes/class-ph-ajax.php:5259
+#: includes/class-ph-ajax.php:208
+#: includes/class-ph-ajax.php:2275
+#: includes/class-ph-ajax.php:2297
+#: includes/class-ph-ajax.php:5135
 msgid "Invalid record or insufficient permissions."
 msgstr ""
 
-#: includes/class-ph-ajax.php:219
+#: includes/class-ph-ajax.php:220
 msgid "Invalid booking details."
 msgstr ""
 
-#: includes/class-ph-ajax.php:225
+#: includes/class-ph-ajax.php:226
 msgid "Invalid viewing date or time."
 msgstr ""
 
-#: includes/class-ph-ajax.php:234
+#: includes/class-ph-ajax.php:235
 msgid "Invalid booking selection."
 msgstr ""
 
-#: includes/class-ph-ajax.php:253
+#: includes/class-ph-ajax.php:254
 msgid "Invalid offer details."
 msgstr ""
 
-#: includes/class-ph-ajax.php:259
+#: includes/class-ph-ajax.php:260
 msgid "Invalid offer date or time."
 msgstr ""
 
-#: includes/class-ph-ajax.php:268
+#: includes/class-ph-ajax.php:269
 msgid "Invalid offer selection."
 msgstr ""
 
-#: includes/class-ph-ajax.php:279
+#: includes/class-ph-ajax.php:280
 msgid "Invalid offer amount."
 msgstr ""
 
-#: includes/class-ph-ajax.php:291
-#: includes/class-ph-ajax.php:297
-#: includes/class-ph-ajax.php:302
+#: includes/class-ph-ajax.php:292
+#: includes/class-ph-ajax.php:298
+#: includes/class-ph-ajax.php:303
 msgid "Invalid attachment data."
 msgstr ""
 
-#: includes/class-ph-ajax.php:538
+#: includes/class-ph-ajax.php:539
 msgid "Error decoding response from reCAPTCHA check"
 msgstr ""
 
-#: includes/class-ph-ajax.php:561
+#: includes/class-ph-ajax.php:562
 msgid "Failed reCAPTCHA validation due to high spam score"
 msgstr ""
 
-#: includes/class-ph-ajax.php:567
+#: includes/class-ph-ajax.php:568
 msgid "Failed reCAPTCHA validation"
 msgstr ""
 
-#: includes/class-ph-ajax.php:591
+#: includes/class-ph-ajax.php:592
 msgid "Invalid contact."
 msgstr ""
 
-#: includes/class-ph-ajax.php:594
+#: includes/class-ph-ajax.php:595
 msgid "This contact already has a login."
 msgstr ""
 
-#: includes/class-ph-ajax.php:669
+#: includes/class-ph-ajax.php:670
 msgid "Enter your login details."
 msgstr ""
 
-#: includes/class-ph-ajax.php:753
+#: includes/class-ph-ajax.php:754
 msgid "Password Reset Request for"
 msgstr ""
 
-#: includes/class-ph-ajax.php:754
+#: includes/class-ph-ajax.php:755
 msgid "Someone has requested a new password for an account on"
 msgstr ""
 
-#: includes/class-ph-ajax.php:755
+#: includes/class-ph-ajax.php:756
 msgid "If you didn't make this request you can ignore this email. If you'd like to proceed please follow the link below"
 msgstr ""
 
-#: includes/class-ph-ajax.php:801
+#: includes/class-ph-ajax.php:802
 msgid "Please enter valid password reset details."
 msgstr ""
 
-#: includes/class-ph-ajax.php:817
+#: includes/class-ph-ajax.php:818
 msgid "Please enter your password."
 msgstr ""
 
-#: includes/class-ph-ajax.php:822
+#: includes/class-ph-ajax.php:823
 msgid "Passwords do not match."
 msgstr ""
 
-#: includes/class-ph-ajax.php:829
+#: includes/class-ph-ajax.php:830
 msgid "This key is invalid or has already been used. Please reset your password again if needed.."
 msgstr ""
 
-#: includes/class-ph-ajax.php:882
-#: includes/class-ph-ajax.php:896
-#: includes/class-ph-ajax.php:902
-#: includes/class-ph-ajax.php:911
-#: includes/class-ph-ajax.php:1369
-#: includes/class-ph-ajax.php:1561
-#: includes/class-ph-ajax.php:1575
-#: includes/class-ph-ajax.php:1581
+#: includes/class-ph-ajax.php:883
+#: includes/class-ph-ajax.php:897
+#: includes/class-ph-ajax.php:903
+#: includes/class-ph-ajax.php:912
+#: includes/class-ph-ajax.php:1370
+#: includes/class-ph-ajax.php:1562
+#: includes/class-ph-ajax.php:1576
+#: includes/class-ph-ajax.php:1582
 msgid "Invalid field value"
 msgstr ""
 
-#: includes/class-ph-ajax.php:953
-#: includes/class-ph-ajax.php:1391
-#: includes/class-ph-ajax.php:1603
+#: includes/class-ph-ajax.php:954
+#: includes/class-ph-ajax.php:1392
+#: includes/class-ph-ajax.php:1604
 #: includes/ph-form-functions.php:402
 #: includes/ph-form-functions.php:478
 msgid "Missing required field"
 msgstr ""
 
-#: includes/class-ph-ajax.php:960
-#: includes/class-ph-ajax.php:1398
+#: includes/class-ph-ajax.php:961
+#: includes/class-ph-ajax.php:1399
 #: includes/ph-form-functions.php:454
 msgid "Invalid email address provided"
 msgstr ""
 
-#: includes/class-ph-ajax.php:984
+#: includes/class-ph-ajax.php:985
 msgid "This email address is already registered to a user. Please sign in or contact the agency."
 msgstr ""
 
-#: includes/class-ph-ajax.php:990
-#: includes/class-ph-ajax.php:1422
+#: includes/class-ph-ajax.php:991
+#: includes/class-ph-ajax.php:1423
 msgid "This email address is already registered to a user"
 msgstr ""
 
-#: includes/class-ph-ajax.php:1084
-#: includes/class-ph-ajax.php:1408
+#: includes/class-ph-ajax.php:1085
+#: includes/class-ph-ajax.php:1409
 msgid "The passwords entered do not match"
 msgstr ""
 
-#: includes/class-ph-ajax.php:1416
+#: includes/class-ph-ajax.php:1417
 msgid "This email address is already used as a login."
 msgstr ""
 
-#: includes/class-ph-ajax.php:1438
-#: includes/class-ph-ajax.php:1556
+#: includes/class-ph-ajax.php:1439
+#: includes/class-ph-ajax.php:1557
 msgid "Unable to find your contact record. Please contact the agency."
 msgstr ""
 
-#: includes/class-ph-ajax.php:1589
+#: includes/class-ph-ajax.php:1590
 msgid "Invalid applicant profile"
 msgstr ""
 
-#: includes/class-ph-ajax.php:1822
+#: includes/class-ph-ajax.php:1823
 #: includes/class-ph-third-party-contacts.php:36
 msgid "Solicitor"
 msgstr ""
 
-#: includes/class-ph-ajax.php:1829
+#: includes/class-ph-ajax.php:1830
 msgid "Invalid contact record"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2134
-#: includes/class-ph-ajax.php:2201
-#: includes/class-ph-ajax.php:2226
-#: includes/class-ph-ajax.php:2269
-#: includes/class-ph-ajax.php:2291
-#: includes/class-ph-ajax.php:2313
+#: includes/class-ph-ajax.php:2135
+#: includes/class-ph-ajax.php:2202
+#: includes/class-ph-ajax.php:2227
+#: includes/class-ph-ajax.php:2270
+#: includes/class-ph-ajax.php:2292
+#: includes/class-ph-ajax.php:2314
 msgid "You do not have permission to manage notes"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2138
-#: includes/class-ph-ajax.php:2206
-#: includes/class-ph-ajax.php:2231
+#: includes/class-ph-ajax.php:2139
+#: includes/class-ph-ajax.php:2207
+#: includes/class-ph-ajax.php:2232
 msgid "Invalid note or insufficient permissions."
 msgstr ""
 
-#: includes/class-ph-ajax.php:2252
+#: includes/class-ph-ajax.php:2253
 msgid "Invalid note data."
 msgstr ""
 
-#: includes/class-ph-ajax.php:2428
+#: includes/class-ph-ajax.php:2429
 msgid "Property enquiries are disabled."
 msgstr ""
 
-#: includes/class-ph-ajax.php:2446
+#: includes/class-ph-ajax.php:2447
 msgid "Property ID is a required field and must be supplied when making an enquiry"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2484
+#: includes/class-ph-ajax.php:2485
 msgid "Error decoding response from hCaptcha check"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2494
+#: includes/class-ph-ajax.php:2495
 msgid "Failed hCaptcha validation"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2549
-#: includes/class-ph-ajax.php:2558
+#: includes/class-ph-ajax.php:2550
+#: includes/class-ph-ajax.php:2559
 msgid "Invalid property supplied"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2552
+#: includes/class-ph-ajax.php:2553
 msgid "Too many properties supplied."
 msgstr ""
 
-#: includes/class-ph-ajax.php:2640
-msgid "New Property Enquiry"
-msgstr ""
-
-#: includes/class-ph-ajax.php:2644
-#: includes/class-ph-ajax.php:2759
-msgid "Multiple Property Enquiry"
-msgstr ""
-
-#: includes/class-ph-ajax.php:2646
+#: includes/class-ph-ajax.php:2608
 msgid "You have received a property enquiry via your website. Please find details of the enquiry below"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2684
-msgid "To manage this enquiry please visit the following URL"
-msgstr ""
-
-#: includes/class-ph-ajax.php:2755
+#: includes/class-ph-ajax.php:2631
 msgid "Property Enquiry"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2763
+#: includes/class-ph-ajax.php:2635
+#: includes/class-ph-emails.php:974
+msgid "Multiple Property Enquiry"
+msgstr ""
+
+#: includes/class-ph-ajax.php:2639
+#: includes/class-ph-emails.php:978
 msgid "from"
 msgstr ""
 
-#: includes/class-ph-ajax.php:2780
+#: includes/class-ph-ajax.php:2656
 msgid "Unable to store enquiry."
 msgstr ""
 
-#: includes/class-ph-ajax.php:3084
+#: includes/class-ph-ajax.php:2960
 msgid "Email address is invalid"
 msgstr ""
 
 #. translators: 1: Contact name, 2: Email address.
-#: includes/class-ph-ajax.php:3129
+#: includes/class-ph-ajax.php:3005
+#, php-format
 msgid "A contact, %1$s, already exists with email address %2$s"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3691
-#: includes/class-ph-ajax.php:5140
-#: includes/class-ph-ajax.php:7287
+#: includes/class-ph-ajax.php:3567
+#: includes/class-ph-ajax.php:5016
+#: includes/class-ph-ajax.php:7163
 msgid "Invalid property or insufficient permissions."
 msgstr ""
 
-#: includes/class-ph-ajax.php:3709
+#: includes/class-ph-ajax.php:3585
 msgid "Invalid statistics dates."
 msgstr ""
 
-#: includes/class-ph-ajax.php:3729
+#: includes/class-ph-ajax.php:3605
 msgid "Views On Website"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3822
+#: includes/class-ph-ajax.php:3698
 msgid "Valued Rent"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3843
-#: includes/class-ph-ajax.php:4189
+#: includes/class-ph-ajax.php:3719
+#: includes/class-ph-ajax.php:4065
 msgid "Reason Lost"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3935
+#: includes/class-ph-ajax.php:3811
 msgid "Appraisal Carried Out"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3940
+#: includes/class-ph-ajax.php:3816
 msgid "Appraisal Cancelled"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3952
+#: includes/class-ph-ajax.php:3828
 msgid "Appraisal Won"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3958
+#: includes/class-ph-ajax.php:3834
 msgid "Appraisal Lost"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3969
+#: includes/class-ph-ajax.php:3845
 msgid "Instruct Property"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3980
+#: includes/class-ph-ajax.php:3856
 msgid "Revert To Carried Out"
 msgstr ""
 
-#: includes/class-ph-ajax.php:3991
+#: includes/class-ph-ajax.php:3867
 msgid "View Instructed Property"
 msgstr ""
 
 #. translators: %s: Currency symbol.
-#: includes/class-ph-ajax.php:4130
+#: includes/class-ph-ajax.php:4006
+#, php-format
 msgid "Valued Price (%s)"
 msgstr ""
 
 #. translators: %s: Currency symbol.
-#: includes/class-ph-ajax.php:4141
+#: includes/class-ph-ajax.php:4017
+#, php-format
 msgid "Valued Rent (%s)"
 msgstr ""
 
-#: includes/class-ph-ajax.php:4171
+#: includes/class-ph-ajax.php:4047
 msgid "Upon instruction a new property record will be created within the 'Properties' area."
 msgstr ""
 
-#: includes/class-ph-ajax.php:4174
+#: includes/class-ph-ajax.php:4050
 msgid "OK"
 msgstr ""
 
-#: includes/class-ph-ajax.php:4196
+#: includes/class-ph-ajax.php:4072
 msgid "Save Reason Lost"
 msgstr ""
 
-#: includes/class-ph-ajax.php:4212
-#: includes/class-ph-ajax.php:4297
-#: includes/class-ph-ajax.php:4332
-#: includes/class-ph-ajax.php:4361
+#: includes/class-ph-ajax.php:4088
+#: includes/class-ph-ajax.php:4173
+#: includes/class-ph-ajax.php:4208
+#: includes/class-ph-ajax.php:4237
 msgid "Invalid appraisal or insufficient permissions."
 msgstr ""
 
-#: includes/class-ph-ajax.php:4224
+#: includes/class-ph-ajax.php:4100
 msgid "Invalid valuation details."
 msgstr ""
 
-#: includes/class-ph-ajax.php:4229
+#: includes/class-ph-ajax.php:4105
 msgid "Invalid rent frequency."
 msgstr ""
 
-#: includes/class-ph-ajax.php:4234
+#: includes/class-ph-ajax.php:4110
 msgid "Invalid rent amount."
 msgstr ""
 
-#: includes/class-ph-ajax.php:4301
-#: includes/class-ph-ajax.php:4365
+#: includes/class-ph-ajax.php:4177
+#: includes/class-ph-ajax.php:4241
 msgid "Invalid appraisal reason."
 msgstr ""
 
-#: includes/class-ph-ajax.php:4940
-#: includes/class-ph-ajax.php:7116
+#: includes/class-ph-ajax.php:4816
+#: includes/class-ph-ajax.php:6992
 msgid "Invalid applicant or insufficient permissions."
 msgstr ""
 
-#: includes/class-ph-ajax.php:4944
-#: includes/class-ph-ajax.php:7120
+#: includes/class-ph-ajax.php:4820
+#: includes/class-ph-ajax.php:6996
 msgid "Insufficient permissions to create contacts."
 msgstr ""
 
-#: includes/class-ph-ajax.php:7517
+#: includes/class-ph-ajax.php:7393
 msgid "Accept Offer"
 msgstr ""
 
-#: includes/class-ph-ajax.php:7522
+#: includes/class-ph-ajax.php:7398
 msgid "Decline Offer"
 msgstr ""
 
-#: includes/class-ph-ajax.php:7527
-#: includes/class-ph-ajax.php:7559
+#: includes/class-ph-ajax.php:7403
+#: includes/class-ph-ajax.php:7435
 msgid "Withdraw Offer"
 msgstr ""
 
-#: includes/class-ph-ajax.php:7545
+#: includes/class-ph-ajax.php:7421
 #: includes/class-ph-post-types.php:842
 #: includes/class-ph-post-types.php:843
 msgid "View Sale"
 msgstr ""
 
-#: includes/class-ph-ajax.php:7554
+#: includes/class-ph-ajax.php:7430
 msgid "Create Sale"
 msgstr ""
 
-#: includes/class-ph-ajax.php:7835
+#: includes/class-ph-ajax.php:7711
 msgid "Sale Exchanged"
 msgstr ""
 
-#: includes/class-ph-ajax.php:7845
+#: includes/class-ph-ajax.php:7721
 msgid "Sale Completed"
 msgstr ""
 
-#: includes/class-ph-ajax.php:7859
+#: includes/class-ph-ajax.php:7735
 msgid "Sale Fallen Through"
 msgstr ""
 
-#: includes/class-ph-ajax.php:8051
+#. translators: %s: sale status to revert to
+#: includes/class-ph-ajax.php:7748
+#, php-format
+msgid "Revert To %s"
+msgstr ""
+
+#: includes/class-ph-ajax.php:8074
 msgid "Invalid parent record."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8056
-#: includes/class-ph-ajax.php:8201
+#: includes/class-ph-ajax.php:8079
+#: includes/class-ph-ajax.php:8224
 msgid "Missing or invalid key date details."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8066
+#: includes/class-ph-ajax.php:8089
 msgid "Invalid key date details."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8078
+#: includes/class-ph-ajax.php:8101
 msgid "Failed to create the key date. Please try again."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8192
-#: includes/class-ph-ajax.php:8269
+#: includes/class-ph-ajax.php:8215
+#: includes/class-ph-ajax.php:8292
 msgid "You do not have permission to manage key dates"
 msgstr ""
 
-#: includes/class-ph-ajax.php:8196
-#: includes/class-ph-ajax.php:8273
+#: includes/class-ph-ajax.php:8219
+#: includes/class-ph-ajax.php:8296
 msgid "Invalid key date or insufficient permissions."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8208
+#: includes/class-ph-ajax.php:8231
 msgid "Invalid next key date."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8388
-#: includes/class-ph-ajax.php:8601
+#: includes/class-ph-ajax.php:8411
+#: includes/class-ph-ajax.php:8624
 msgid "Sorry, you are not allowed to manage plugins on this site."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8426
+#: includes/class-ph-ajax.php:8449
 msgid "This feature is restricted by another site integration."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8503
+#: includes/class-ph-ajax.php:8526
 msgid "Unable to create a temporary download file."
 msgstr ""
 
-#: includes/class-ph-ajax.php:8511
+#: includes/class-ph-ajax.php:8534
 msgid "The temporary download could not be written completely."
 msgstr ""
 
@@ -8541,20 +8406,44 @@ msgstr ""
 
 #. translators: %s: Template Assistant flags settings URL.
 #: includes/class-ph-elementor.php:512
+#, php-format
 msgid "The flag shown will take its colour and position settings from the <a href=\"%s\" target=\"_blank\">Template Assistant Flags</a> settings area"
 msgstr ""
 
-#: includes/class-ph-emails.php:107
+#: includes/class-ph-emails.php:110
 msgid "Invalid email job."
 msgstr ""
 
 #. translators: %s: person name
-#: includes/class-ph-emails.php:132
+#: includes/class-ph-emails.php:135
+#, php-format
 msgid "A new applicant, %s, has registered through your website"
 msgstr ""
 
-#: includes/class-ph-emails.php:136
+#: includes/class-ph-emails.php:139
 msgid "A new applicant has registered through your website. Please find details of the applicant below:"
+msgstr ""
+
+#: includes/class-ph-emails.php:888
+#: includes/ph-form-functions.php:536
+msgid "Message"
+msgstr ""
+
+#: includes/class-ph-emails.php:911
+msgid "You have received an enquiry. Please find details of the enquiry below"
+msgstr ""
+
+#: includes/class-ph-emails.php:970
+msgid "New Property Enquiry"
+msgstr ""
+
+#: includes/class-ph-emails.php:978
+#: includes/class-ph-post-types.php:700
+msgid "New Enquiry"
+msgstr ""
+
+#: includes/class-ph-emails.php:1014
+msgid "To manage this enquiry please visit the following URL"
 msgstr ""
 
 #: includes/class-ph-enquiry.php:121
@@ -8562,7 +8451,7 @@ msgstr ""
 msgid "Unknown user"
 msgstr ""
 
-#: includes/class-ph-enquiry.php:175
+#: includes/class-ph-enquiry.php:197
 msgid "Property not found"
 msgstr ""
 
@@ -8589,6 +8478,7 @@ msgstr ""
 
 #. translators: %s: blog name shown in the email sign-off
 #: includes/class-ph-install.php:654
+#, php-format
 msgid ""
 "Thank you for your recent property enquiry about [property_address_hyperlinked]. A member of our team will be in touch shortly.\n"
 "\n"
@@ -8725,152 +8615,160 @@ msgstr ""
 msgid "Property Hive Contact"
 msgstr ""
 
-#: includes/class-ph-licenses.php:83
+#: includes/class-ph-licenses.php:98
+msgid "This site has been manually approved to use this add-on."
+msgstr ""
+
+#: includes/class-ph-licenses.php:164
 msgid "Feature information is unavailable. Please retry or contact support."
 msgstr ""
 
-#: includes/class-ph-licenses.php:91
+#: includes/class-ph-licenses.php:172
 msgid "Included in this site's pre-Pro add-ons. No Pro subscription is required for continued use."
 msgstr ""
 
-#: includes/class-ph-licenses.php:112
+#: includes/class-ph-licenses.php:193
 msgid "Free feature. No license is required."
 msgstr ""
 
-#: includes/class-ph-licenses.php:115
+#: includes/class-ph-licenses.php:196
 msgid "No pre-Pro entitlement is recorded for this add-on. If you purchased it separately, contact support to verify your purchase."
 msgstr ""
 
-#: includes/class-ph-licenses.php:118
+#: includes/class-ph-licenses.php:199
 msgid "A Pro license covering this feature is required. No pre-Pro entitlement is recorded for this add-on."
 msgstr ""
 
-#: includes/class-ph-licenses.php:121
+#: includes/class-ph-licenses.php:202
 msgid "The Pro license is inactive or invalid on this site."
 msgstr ""
 
-#: includes/class-ph-licenses.php:125
+#: includes/class-ph-licenses.php:206
 msgid "The Pro package could not be confirmed. Please retry or contact support."
 msgstr ""
 
-#: includes/class-ph-licenses.php:128
+#: includes/class-ph-licenses.php:209
 msgid "This feature is not included in the current Pro package."
 msgstr ""
 
-#: includes/class-ph-licenses.php:130
+#: includes/class-ph-licenses.php:211
 msgid "Included in the current Pro package."
 msgstr ""
 
-#: includes/class-ph-licenses.php:871
+#: includes/class-ph-licenses.php:1089
 msgid "The license service could not be reached securely. Your saved license details have been retained."
 msgstr ""
 
-#: includes/class-ph-licenses.php:877
+#: includes/class-ph-licenses.php:1095
 msgid "The license service returned an invalid response."
 msgstr ""
 
-#: includes/class-ph-licenses.php:888
+#: includes/class-ph-licenses.php:1112
 msgid "The license service returned invalid license data."
 msgstr ""
 
-#: includes/class-ph-licenses.php:948
+#: includes/class-ph-licenses.php:1172
 msgid "Failed to activate license status"
 msgstr ""
 
 #. translators: %s: HTTP header response code
-#: includes/class-ph-licenses.php:959
+#: includes/class-ph-licenses.php:1183
+#, php-format
 msgid "Received response code %s when activating license key status"
 msgstr ""
 
-#: includes/class-ph-licenses.php:974
+#: includes/class-ph-licenses.php:1198
 msgid "Failed to decode response when activating license key status. Please try again"
 msgstr ""
 
-#: includes/class-ph-licenses.php:992
+#: includes/class-ph-licenses.php:1216
 msgid "Error when activating license key"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1001
+#: includes/class-ph-licenses.php:1225
 msgid "Something went wrong when trying to activate license key"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1047
+#: includes/class-ph-licenses.php:1271
 msgid "Failed to deactivate license status"
 msgstr ""
 
 #. translators: %s: HTTP header response code
-#: includes/class-ph-licenses.php:1058
+#: includes/class-ph-licenses.php:1282
+#, php-format
 msgid "Received response code %s when deactivating license key status"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1073
+#: includes/class-ph-licenses.php:1297
 msgid "Failed to decode response when deactivating license key status. Please try again"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1093
+#: includes/class-ph-licenses.php:1317
 msgid "Error when deactivating license key"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1102
+#: includes/class-ph-licenses.php:1326
 msgid "Something went wrong when trying to deactivate license key"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1133
-#: includes/class-ph-licenses.php:1333
+#: includes/class-ph-licenses.php:1357
+#: includes/class-ph-licenses.php:1557
 msgid "No license key entered"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1166
+#: includes/class-ph-licenses.php:1390
 msgid "Failed to request license product list"
 msgstr ""
 
 #. translators: %s: HTTP header response code
-#: includes/class-ph-licenses.php:1185
+#: includes/class-ph-licenses.php:1409
+#, php-format
 msgid "Received response code %s when requesting license key product list"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1208
+#: includes/class-ph-licenses.php:1432
 msgid "Failed to decode response when requesting license key product list. Please try again"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1264
+#: includes/class-ph-licenses.php:1488
 msgid "API key exists but unable to establish the plan"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1272
+#: includes/class-ph-licenses.php:1496
 msgid "API key doesn't appear to belong to any orders"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1280
+#: includes/class-ph-licenses.php:1504
 msgid "Error when requesting license key product list"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1292
+#: includes/class-ph-licenses.php:1516
 msgid "Something went wrong when requesting license key product list"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1375
+#: includes/class-ph-licenses.php:1599
 msgid "Failed to request license status"
 msgstr ""
 
 #. translators: %s: HTTP header response code
-#: includes/class-ph-licenses.php:1394
+#: includes/class-ph-licenses.php:1618
+#, php-format
 msgid "Received response code %s when requesting license key status"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1410
+#: includes/class-ph-licenses.php:1634
 msgid "Failed to decode response when requesting license key status. Please try again"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1438
+#: includes/class-ph-licenses.php:1662
 msgid "License key inactive"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1446
+#: includes/class-ph-licenses.php:1670
 msgid "Error when requesting license key status"
 msgstr ""
 
-#: includes/class-ph-licenses.php:1460
+#: includes/class-ph-licenses.php:1684
 msgid "Something went wrong when requesting license key status"
 msgstr ""
 
@@ -8881,6 +8779,7 @@ msgstr ""
 
 #. translators: %s: Number of archived posts.
 #: includes/class-ph-post-types.php:110
+#, php-format
 msgid "Archived <span class=\"count\">(%s)</span>"
 msgid_plural "Archived <span class=\"count\">(%s)</span>"
 msgstr[0] ""
@@ -9028,10 +8927,6 @@ msgstr ""
 
 #: includes/class-ph-post-types.php:699
 msgid "Edit Enquiry"
-msgstr ""
-
-#: includes/class-ph-post-types.php:700
-msgid "New Enquiry"
 msgstr ""
 
 #: includes/class-ph-post-types.php:701
@@ -9360,19 +9255,35 @@ msgstr ""
 msgid "Invalid property ID passed"
 msgstr ""
 
-#: includes/class-ph-rest-api.php:1050
+#: includes/class-ph-rest-api.php:561
+msgid "Invalid custom_fields passed. Should be an object of key/value pairs"
+msgstr ""
+
+#: includes/class-ph-rest-api.php:595
+msgid "Invalid custom field value passed. Values should be a string, number, boolean or list of these"
+msgstr ""
+
+#: includes/class-ph-rest-api.php:605
+msgid "Invalid custom field key passed. Keys should contain only lowercase letters, numbers, dashes and underscores"
+msgstr ""
+
+#: includes/class-ph-rest-api.php:610
+msgid "Custom field key is reserved and cannot be used"
+msgstr ""
+
+#: includes/class-ph-rest-api.php:1205
 msgid "The description must be text."
 msgstr ""
 
-#: includes/class-ph-rest-api.php:1076
+#: includes/class-ph-rest-api.php:1231
 msgid "You do not have permission to update property media."
 msgstr ""
 
-#: includes/class-ph-rest-api.php:1079
+#: includes/class-ph-rest-api.php:1234
 msgid "Supply an array containing no more than 100 media items."
 msgstr ""
 
-#: includes/class-ph-rest-api.php:1083
+#: includes/class-ph-rest-api.php:1238
 msgid "Each media item must contain an HTTP or HTTPS URL."
 msgstr ""
 
@@ -9430,16 +9341,6 @@ msgstr ""
 
 #: includes/class-ph-third-party-contacts.php:37
 msgid "Surveyor"
-msgstr ""
-
-#: includes/divi-5/includes/modules/PropertyNotOnMarketMessage/PropertyNotOnMarketMessage.php:23
-#: includes/elementor-widgets/property-not-on-market-message.php:144
-#: templates/single-property/not-on-market.php:18
-msgid "This property is not currently available. It may be sold or temporarily removed from the market."
-msgstr ""
-
-#: includes/divi-5/includes/modules/PropertyVirtualToursLink/PropertyVirtualToursLink.php:23
-msgid "View Virtual Tour"
 msgstr ""
 
 #: includes/divi-widgets/property-address-full.php:13
@@ -9837,6 +9738,11 @@ msgstr ""
 msgid "Padding"
 msgstr ""
 
+#: includes/elementor-widgets/property-not-on-market-message.php:144
+#: templates/single-property/not-on-market.php:18
+msgid "This property is not currently available. It may be sold or temporarily removed from the market."
+msgstr ""
+
 #: includes/elementor-widgets/property-office-address.php:14
 #: includes/elementor-widgets/property-office-address.php:34
 msgid "Office Address"
@@ -9850,6 +9756,7 @@ msgstr ""
 #. translators: %s: URL to Property Hive settings area
 #: includes/elementor-widgets/property-search-form.php:42
 #: includes/salient-widgets/property-search-form.php:39
+#, php-format
 msgid "Search forms can be managed from within '<a href=\"%s\" target=\"_blank\">Property Hive > Settings > Frontend > Search Forms</a>'"
 msgstr ""
 
@@ -10071,6 +9978,31 @@ msgstr ""
 msgid "No Show"
 msgstr ""
 
+#: includes/ph-core-functions.php:342
+#: includes/ph-formatting-functions.php:144
+msgid "Accepted"
+msgstr ""
+
+#: includes/ph-core-functions.php:343
+#: includes/ph-formatting-functions.php:145
+msgid "Declined"
+msgstr ""
+
+#: includes/ph-core-functions.php:354
+#: includes/ph-formatting-functions.php:147
+msgid "Exchanged"
+msgstr ""
+
+#: includes/ph-core-functions.php:355
+#: includes/ph-formatting-functions.php:148
+msgid "Completed"
+msgstr ""
+
+#: includes/ph-core-functions.php:356
+#: includes/ph-formatting-functions.php:149
+msgid "Fallen Through"
+msgstr ""
+
 #: includes/ph-core-functions.php:377
 msgid "Sq Ft"
 msgstr ""
@@ -10158,10 +10090,6 @@ msgstr ""
 msgid "Number"
 msgstr ""
 
-#: includes/ph-form-functions.php:536
-msgid "Message"
-msgstr ""
-
 #: includes/ph-form-functions.php:607
 msgid "Confirm Password"
 msgstr ""
@@ -10181,6 +10109,7 @@ msgstr ""
 
 #. translators: 1: dropdown label, 2: location hierarchy level number.
 #: includes/ph-form-functions.php:1921
+#, php-format
 msgid "%1$s level %2$s"
 msgstr ""
 
@@ -10466,11 +10395,13 @@ msgstr ""
 
 #. translators: %s: search query
 #: includes/ph-template-functions.php:222
+#, php-format
 msgid "Search Results: &ldquo;%s&rdquo;"
 msgstr ""
 
 #. translators: %s: page number
 #: includes/ph-template-functions.php:230
+#, php-format
 msgid "&nbsp;&ndash; Page %s"
 msgstr ""
 
@@ -10771,6 +10702,7 @@ msgstr ""
 
 #. translators: %s: Mailbox verification URL.
 #: propertyhive.php:487
+#, php-format
 msgid ""
 "To confirm your unsubscribe request, open this link within one hour:\n"
 "\n"
@@ -10975,6 +10907,7 @@ msgstr ""
 
 #. translators: %s: property title.
 #: templates/search/actions.php:18
+#, php-format
 msgid "More Details - %s"
 msgstr ""
 
@@ -11035,11 +10968,13 @@ msgstr ""
 
 #. translators: %s: total number of properties
 #: templates/search/result-count.php:24
+#, php-format
 msgid "Showing %s properties"
 msgstr ""
 
 #. translators: 1: first result number, 2: last result number, 3: total number of properties
 #: templates/search/result-count.php:30
+#, php-format
 msgid "Showing %1$s–%2$s of %3$s properties"
 msgstr ""
 

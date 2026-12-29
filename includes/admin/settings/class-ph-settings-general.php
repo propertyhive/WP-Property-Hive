@@ -399,6 +399,7 @@ class PH_Settings_General extends PH_Settings_Page {
                 'type'    => 'text',
                 'desc' => '<p>' . sprintf(
                     wp_kses_post(
+                        /* translators: 1: Mapbox account URL, 2: Mapbox terms of service URL. */
                         __(
                             'Enter a public access token from your own active Mapbox account. By configuring Mapbox, you are responsible for ensuring that your use, including production use for real-estate websites, is permitted by your Mapbox plan and complies with the Mapbox Terms of Service. Additional commercial licensing or charges may apply. Do not enter a secret token here. <a href="%1$s" target="_blank" rel="noopener noreferrer">Mapbox account</a> | <a href="%2$s" target="_blank" rel="noopener noreferrer">Mapbox terms</a>.',
                             'propertyhive'

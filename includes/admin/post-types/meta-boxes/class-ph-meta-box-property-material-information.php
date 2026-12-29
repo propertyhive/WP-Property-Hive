@@ -91,8 +91,7 @@ class PH_Meta_Box_Property_Material_Information {
             <select id="<?php echo esc_attr($utility_key); ?>_type" name="<?php echo esc_attr($utility_key); ?>_type[]" multiple="multiple" data-placeholder="<?php 
                 echo esc_attr(
                     sprintf(
-                        /* translators: %s: utility type (e.g. "gas type", "electricity type") */
-                        /* translators: %s: Utility name. */
+                        /* translators: %s: Field label. */
                         sprintf( __( 'Select %s', 'propertyhive' ), $utility_label ),
                         $utility_label
                     )
@@ -161,8 +160,7 @@ class PH_Meta_Box_Property_Material_Information {
             <select id="<?php echo esc_attr($utility_key); ?>" name="<?php echo esc_attr($utility_key); ?>[]" multiple="multiple" data-placeholder="<?php 
                 echo esc_attr(
                     sprintf(
-                        /* translators: %s: utility type (e.g. "gas type", "electricity type") */
-                        /* translators: %s: Utility name. */
+                        /* translators: %s: Field label. */
                         sprintf( __( 'Select %s', 'propertyhive' ), $utility_label ),
                         $utility_label
                     )
