@@ -2,8 +2,8 @@
 Contributors: PropertyHive,BIOSTALL
 Tags: property, real estate, estate agents, property import, crm
 Requires at least: 5.6
-Tested up to: 7.1
-Stable tag: 2.5.1
+Tested up to: 7.2
+Stable tag: 2.5.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -225,6 +225,18 @@ The free core plugin contains the foundations that you need to create a property
 16. Not using a CRM? Property Hive comes with a free CRM to manage applicants, email matching properties to them, record viewings and more
 
 == Changelog ==
+
+= 2.5.2 - 2026-12-29 =
+* Added the option to revert a sale to its previous status, including sales marked as fallen through
+* Added support for custom fields and optional email notifications when creating enquiries through the REST API
+* Updated Usage Data Sharing to be opt-in with clearer information about the data shared and updated the data sent
+* Corrected the setup wizard layout on smaller screens
+* Corrected Google reCAPTCHA v2 to reset only the enquiry form being submitted when multiple forms appear on a page
+* Corrected import add on screen not opening when 'Property Hive Only Mode' enabled
+* Corrected security vulnerabilities whereby property searches now validate department passed in query string and safely include property summary description in keyword results
+* Corrected REST API access restrictions for routes using mixed letter casing. Thanks to Phichit Sapnan (@arwangpopularr, https://github.com/arwangpopularr)
+* Corrected translator comments for time labels, notes, dropdowns and Mapbox settings
+* Declared compatibility for WordPress 7.2
 
 = 2.5.1 - 2026-11-27 =
 * Tweak regarding license checking

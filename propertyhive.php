@@ -3,13 +3,13 @@
  * Plugin Name: Property Hive
  * Plugin URI: https://wordpress.org/plugins/propertyhive/
  * Description: Property Hive has everything you need to build estate agency websites
- * Version: 2.5.1
+ * Version: 2.5.2
  * Author: PropertyHive
  * Author URI: https://wp-property-hive.com
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Requires at least: 5.6
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * 
  * Text Domain: propertyhive
  *
@@ -28,14 +28,14 @@ if ( ! class_exists( 'PropertyHive' ) )
     * Main PropertyHive Class
     *
     * @class PropertyHive
-    * @version 2.5.1
+    * @version 2.5.2
     */
     final class PropertyHive {
          
         /**
          * @var string
          */
-        public $version = '2.5.1';
+        public $version = '2.5.2';
          
         /**
          * @var PropertyHive The single instance of the class
