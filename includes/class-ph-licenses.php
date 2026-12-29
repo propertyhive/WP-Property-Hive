@@ -772,6 +772,82 @@ class PH_Licenses {
 			);
 		}
 
+        // Export formats are verification data, independent of optional usage sharing.
+        $formats = array();
+
+        $exports = array(
+            'propertyhive_realtimefeed' => array(
+                'plugin' => 'propertyhive-real-time-feed/propertyhive-real-time-feed.php',
+                'label' => 'RTDF',
+                'field' => 'send_property_api_url',
+            ),
+            'propertyhive_zooplarealtimefeed' => array(
+                'plugin' => 'propertyhive-zoopla-real-time-feed/propertyhive-zoopla-real-time-feed.php',
+                'label' => 'Zoopla',
+                'field' => 'send_property_api_url',
+            ),
+            'propertyhive_blmexport' => array(
+                'plugin' => 'propertyhive-blm-export/propertyhive-blm-export.php',
+                'label' => 'BLM',
+                'field' => 'ftp_host',
+            ),
+        );
+
+        foreach ( $exports as $option_name => $config )
+        {
+            // Include network-active add-ons, and ignore settings left by inactive add-ons.
+            if ( ! in_array( $config['plugin'], $active_plugins, true ) ) {
+                continue;
+            }
+
+            $property_export = get_option( $option_name, array() );
+
+            if ( ! is_array( $property_export ) ) {
+                continue;
+            }
+
+            if ( ! isset( $property_export['portals'] ) ) {
+                continue;
+            }
+
+            if ( ! is_array( $property_export['portals'] ) ) {
+                continue;
+            }
+
+            $portals = isset( $property_export['portals'] ) && is_array( $property_export['portals'] )
+                ? $property_export['portals']
+                : array();
+
+            foreach ( $portals as $portal_id => $portal )
+            {
+                if ( ! is_array( $portal ) ) {
+                    continue;
+                }
+
+                if ( ! is_array( $portal ) || ( $portal['mode'] ?? '' ) !== 'live' ) {
+                    continue;
+                }
+
+                $destination = $portal[ $config['field'] ] ?? '';
+                $destination_parts = wp_parse_url( $destination );
+
+                if ( ! empty( $destination_parts['scheme'] ) && ! empty( $destination_parts['host'] ) ) {
+                    $destination = $destination_parts['scheme'] . '://' . $destination_parts['host'];
+                    if ( isset( $destination_parts['port'] ) ) {
+                        $destination .= ':' . $destination_parts['port'];
+                    }
+                }
+
+                $formats[] = sprintf(
+                    '%s (%s)',
+                    $config['label'],
+                    $destination
+                );
+            }
+        }
+
+        $data['property_export_formats'] = $formats;
+
 		if ( $share_usage_data )
 		{
 			// Explicitly opted-in
@@ -790,73 +866,6 @@ class PH_Licenses {
 
 			$data['locale']           = get_locale();
 
-			// Exports
-			$formats = array();
-
-			$exports = array(
-			    'propertyhive_realtimefeed' => array(
-			        'label' => 'RTDF',
-			        'field' => 'send_property_api_url',
-			    ),
-			    'propertyhive_zooplarealtimefeed' => array(
-			        'label' => 'Zoopla',
-			        'field' => 'send_property_api_url',
-			    ),
-			    'propertyhive_blmexport' => array(
-			        'label' => 'BLM',
-			        'field' => 'ftp_host',
-			    ),
-			);
-
-			foreach ( $exports as $option_name => $config )
-			{
-			    $property_export = get_option( $option_name, array() );
-
-			    if ( ! is_array( $property_export ) ) {
-			    	continue;
-			    }
-
-		        if ( ! isset( $property_export['portals'] ) ) {
-		            continue;
-		        }
-
-		        if ( ! is_array( $property_export['portals'] ) ) {
-		            continue;
-		        }
-
-		        $portals = isset( $property_export['portals'] ) && is_array( $property_export['portals'] )
-		            ? $property_export['portals']
-		            : array();
-
-		        foreach ( $portals as $portal_id => $portal )
-		        {
-		            if ( ! is_array( $portal ) ) {
-		                continue;
-		            }
-
-		            if ( ! is_array( $portal ) || ( $portal['mode'] ?? '' ) !== 'live' ) {
-		                continue;
-		            }
-
-		            $destination = $portal[ $config['field'] ] ?? '';
-		            $destination_parts = wp_parse_url( $destination );
-
-		            if ( ! empty( $destination_parts['scheme'] ) && ! empty( $destination_parts['host'] ) ) {
-		                $destination = $destination_parts['scheme'] . '://' . $destination_parts['host'];
-		                if ( isset( $destination_parts['port'] ) ) {
-		                    $destination .= ':' . $destination_parts['port'];
-		                }
-		            }
-
-		            $formats[] = sprintf(
-		                '%s (%s)',
-		                $config['label'],
-		                $destination
-		            );
-		        }
-			}
-
-			$data['property_export_formats'] = $formats;
 
 			// Search analytics
 
