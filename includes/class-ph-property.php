@@ -422,17 +422,25 @@ class PH_Property {
                     }
                 }
 
+                // Determine the currency in which the price was originally entered.
+                $source_currency_code = $this->_currency;
+
+                if ( $source_currency_code == '' )
+                {
+                    $source_country_code = $this->_address_country;
+                    if ( $source_country_code == '' )
+                    {
+                        $source_country_code = get_option( 'propertyhive_default_country', 'GB' );
+                    }
+                    $source_country = $ph_countries->get_country( $source_country_code );
+                    $source_currency_code = $source_country ? $source_country['currency_code'] : 'GBP';
+                }
+
                 if ( empty($currency) )
                 {
-                    if ($this->_currency != '')
-                    {
-                        $currency = $ph_countries->get_currency( $this->_currency );
-                    }
-                    else
-                    {
-                        $currency = $ph_countries->get_currency( 'GBP' );
-                    }
+                    $currency = $ph_countries->get_currency( $source_currency_code );
                 }
+
                 $prefix = ( ($currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
                 $suffix = ( (!$currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
 
@@ -447,7 +455,7 @@ class PH_Property {
                     {
                         $price = $this->_price;
 
-                        if ( $currency['currency_code'] != $this->currency && isset($currency['exchange_rate']) && $price != '' )
+                        if ( $currency['currency_code'] != $source_currency_code && isset($currency['exchange_rate']) && $price != '' )
                         {
                             // Round this after calculation
                             $price = round($this->_price_actual * $currency['exchange_rate'], 0);
@@ -459,16 +467,26 @@ class PH_Property {
                     case "residential-lettings":
                     {
                         $price = $this->_rent;
-                        if ( $currency['currency_code'] != $this->currency && isset($currency['exchange_rate']) && $price != '' )
+
+                        $target_currency_code = $currency['currency_code'];
+
+                        if ( $target_currency_code != $source_currency_code && isset($currency['exchange_rate']) && is_numeric($price) )
                         {
-                            // Round this after calculation as we only want to check the first two decimal places
-                            $price = round($this->_price_actual * $currency['exchange_rate'], 2);
-                            switch ( $this->_rent_frequency )
+                            $exchange_rates = get_option( 'propertyhive_currency_exchange_rates', array() );
+                            $source_exchange_rate = $source_currency_code == 'GBP' ? 1 : ( $exchange_rates[$source_currency_code] ?? 0 );
+                            $target_exchange_rate = $target_currency_code == 'GBP' ? 1 : ( $exchange_rates[$target_currency_code] ?? 0 );
+
+                            if ( is_numeric($source_exchange_rate) && $source_exchange_rate > 0 && is_numeric($target_exchange_rate) && $target_exchange_rate > 0 )
                             {
-                                case "pd": { $price = ($price * 365) / 52; break; }
-                                case "pw": { $price = ($price * 12) / 52; break; }
-                                case "pq": { $price = ($price * 12) / 4; break; }
-                                case "pa": { $price = ($price * 12); break; }
+                                // Convert the original rent via GBP, preserving its rent frequency.
+                                $price = round(($price / $source_exchange_rate) * $target_exchange_rate, 2);
+                            }
+                            elseif ( $source_currency = $ph_countries->get_currency( $source_currency_code ) )
+                            {
+                                // Display the original currency if an exchange rate is unavailable.
+                                $currency = $source_currency;
+                                $prefix = ( ($currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
+                                $suffix = ( (!$currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
                             }
                         }
 
@@ -490,14 +508,12 @@ class PH_Property {
      * @access public
      * @return string
      */
-    public function get_formatted_commercial_price( ) {
-
+    public function get_formatted_commercial_price( )
+    {
         $price = '';
-
         if ( $this->_for_sale == 'yes' )
         {
             $is_admin = ( !is_admin() || ( is_admin() && defined('DOING_AJAX') && DOING_AJAX ) ) ? false : true;
-
             if ( !$is_admin && $this->_price_poa == 'yes' )
             {
                 $price .= esc_html__( 'POA', 'propertyhive' );
@@ -505,28 +521,79 @@ class PH_Property {
             else
             {
                 $ph_countries = new PH_Countries();
-                if ( $this->_commercial_price_currency != '' )
+
+                // Determine the original currency and price range.
+                $source_currency_code = $this->_commercial_price_currency != '' ? $this->_commercial_price_currency : 'GBP';
+                $currency = $ph_countries->get_currency( $source_currency_code );
+
+                $price_from = $this->_price_from;
+                $price_to = $this->_price_to;
+                $has_price_from = $price_from != '';
+                $has_price_to = $price_to != '' && $price_to != $price_from;
+
+                if ( !$is_admin )
                 {
-                    $currency = $ph_countries->get_currency( $this->_commercial_price_currency );
+                    // Use the visitor's preferred currency, as with residential properties.
+                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public currency choice only affects displayed prices.
+                    if ( isset($_GET['currency']) && is_string( $_GET['currency'] ) )
+                    {
+                        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public currency choice only affects displayed prices.
+                        $target_currency_code = sanitize_text_field( wp_unslash( $_GET['currency'] ) );
+                        if ( $target_currency_code == '' )
+                        {
+                            $target_currency_code = apply_filters( 'propertyhive_default_display_currency', '' );
+                        }
+                    }
+                    elseif ( false !== ( $cookie_currency = $ph_countries->get_currency_from_cookie() ) )
+                    {
+                        $target_currency_code = $cookie_currency['currency_code'];
+                    }
+                    else
+                    {
+                        $target_currency_code = apply_filters( 'propertyhive_default_display_currency', '' );
+                    }
+
+                    if ( $target_currency_code != '' && $target_currency_code != $source_currency_code && false !== ( $target_currency = $ph_countries->get_currency( $target_currency_code ) ) )
+                    {
+                        $exchange_rates = get_option( 'propertyhive_currency_exchange_rates', array() );
+                        $source_exchange_rate = $source_currency_code == 'GBP' ? 1 : ( $exchange_rates[$source_currency_code] ?? 0 );
+                        $target_exchange_rate = $target_currency_code == 'GBP' ? 1 : ( $exchange_rates[$target_currency_code] ?? 0 );
+
+                        // Convert both values via GBP only when valid exchange rates are available.
+                        if (
+                            is_numeric($source_exchange_rate) && $source_exchange_rate > 0 &&
+                            is_numeric($target_exchange_rate) && $target_exchange_rate > 0 &&
+                            (!$has_price_from || is_numeric($price_from)) &&
+                            (!$has_price_to || is_numeric($price_to))
+                        )
+                        {
+                            if ( $has_price_from )
+                            {
+                                $price_from = round(($price_from / $source_exchange_rate) * $target_exchange_rate, 2);
+                            }
+                            if ( $has_price_to )
+                            {
+                                $price_to = round(($price_to / $source_exchange_rate) * $target_exchange_rate, 2);
+                            }
+                            $currency = $target_currency;
+                        }
+                    }
                 }
-                else
-                {
-                    $currency = $ph_countries->get_currency( 'GBP' );
-                }
+
                 $prefix = ( ($currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
                 $suffix = ( (!$currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
 
-                if ( $this->_price_from != '' )
+                if ( $has_price_from )
                 {
-                    $price .= $prefix . esc_html( ph_display_price_field($this->_price_from, !$is_admin) ) . $suffix;
+                    $price .= $prefix . esc_html( ph_display_price_field($price_from, !$is_admin) ) . $suffix;
                 }
-                if ( $this->_price_to != '' && $this->_price_to != $this->_price_from )
+                if ( $has_price_to )
                 {
                     if ( $price != '' )
                     {
                         $price .= ' - ';
                     }
-                    $price .= $prefix . esc_html( ph_display_price_field($this->_price_to, !$is_admin) ) . $suffix;
+                    $price .= $prefix . esc_html( ph_display_price_field($price_to, !$is_admin) ) . $suffix;
                 }
                 if ( $price != '' )
                 {
@@ -546,14 +613,12 @@ class PH_Property {
      * @access public
      * @return string
      */
-    public function get_formatted_commercial_rent( ) {
-
+    public function get_formatted_commercial_rent( )
+    {
         $rent = '';
-
         if ( $this->_to_rent == 'yes' )
         {
             $is_admin = ( !is_admin() || ( is_admin() && defined('DOING_AJAX') && DOING_AJAX ) ) ? false : true;
-
             if ( !$is_admin && $this->_rent_poa == 'yes' )
             {
                 $rent .= esc_html__( 'POA', 'propertyhive' );
@@ -561,33 +626,84 @@ class PH_Property {
             else
             {
                 $ph_countries = new PH_Countries();
-                if ( $this->_commercial_rent_currency != '' )
+
+                // Determine the original currency and rent range.
+                $source_currency_code = $this->_commercial_rent_currency != '' ? $this->_commercial_rent_currency : 'GBP';
+                $currency = $ph_countries->get_currency( $source_currency_code );
+
+                $rent_from = $this->_rent_from;
+                $rent_to = $this->_rent_to;
+                $has_rent_from = $rent_from != '';
+                $has_rent_to = $rent_to != '' && $rent_to != $rent_from;
+
+                if ( !$is_admin )
                 {
-                    $currency = $ph_countries->get_currency( $this->_commercial_rent_currency );
+                    // Use the visitor's preferred currency, as with residential properties.
+                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public currency choice only affects displayed prices.
+                    if ( isset($_GET['currency']) && is_string( $_GET['currency'] ) )
+                    {
+                        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public currency choice only affects displayed prices.
+                        $target_currency_code = sanitize_text_field( wp_unslash( $_GET['currency'] ) );
+                        if ( $target_currency_code == '' )
+                        {
+                            $target_currency_code = apply_filters( 'propertyhive_default_display_currency', '' );
+                        }
+                    }
+                    elseif ( false !== ( $cookie_currency = $ph_countries->get_currency_from_cookie() ) )
+                    {
+                        $target_currency_code = $cookie_currency['currency_code'];
+                    }
+                    else
+                    {
+                        $target_currency_code = apply_filters( 'propertyhive_default_display_currency', '' );
+                    }
+
+                    if ( $target_currency_code != '' && $target_currency_code != $source_currency_code && false !== ( $target_currency = $ph_countries->get_currency( $target_currency_code ) ) )
+                    {
+                        $exchange_rates = get_option( 'propertyhive_currency_exchange_rates', array() );
+                        $source_exchange_rate = $source_currency_code == 'GBP' ? 1 : ( $exchange_rates[$source_currency_code] ?? 0 );
+                        $target_exchange_rate = $target_currency_code == 'GBP' ? 1 : ( $exchange_rates[$target_currency_code] ?? 0 );
+
+                        // Convert both values via GBP only when valid exchange rates are available.
+                        if (
+                            is_numeric($source_exchange_rate) && $source_exchange_rate > 0 &&
+                            is_numeric($target_exchange_rate) && $target_exchange_rate > 0 &&
+                            (!$has_rent_from || is_numeric($rent_from)) &&
+                            (!$has_rent_to || is_numeric($rent_to))
+                        )
+                        {
+                            if ( $has_rent_from )
+                            {
+                                $rent_from = round(($rent_from / $source_exchange_rate) * $target_exchange_rate, 2);
+                            }
+                            if ( $has_rent_to )
+                            {
+                                $rent_to = round(($rent_to / $source_exchange_rate) * $target_exchange_rate, 2);
+                            }
+                            $currency = $target_currency;
+                        }
+                    }
                 }
-                else
-                {
-                    $currency = $ph_countries->get_currency( 'GBP' );
-                }
+
                 $prefix = ( ($currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
                 $suffix = ( (!$currency['currency_prefix']) ? $currency['currency_symbol'] : '' );
 
-                if ( $this->_rent_from != '' )
+                if ( $has_rent_from )
                 {
-                    $rent .= $prefix . esc_html( ph_display_price_field($this->_rent_from, !$is_admin) ) . $suffix;
+                    $rent .= $prefix . esc_html( ph_display_price_field($rent_from, !$is_admin) ) . $suffix;
                 }
-                if ( $this->_rent_to != '' && $this->_rent_to != $this->_rent_from )
+                if ( $has_rent_to )
                 {
                     if ( $rent != '' )
                     {
                         $rent .= ' - ';
                     }
-                    $rent .= $prefix . esc_html( ph_display_price_field($this->_rent_to, !$is_admin) ) . $suffix;
+                    $rent .= $prefix . esc_html( ph_display_price_field($rent_to, !$is_admin) ) . $suffix;
                 }
                 if ( $rent != '' )
                 {
-                    $price_units = get_commercial_price_units( );
-                    $rent .= ' ' . esc_html( isset( $price_units[$this->_rent_units] ) ? $price_units[$this->_rent_units] : $this->_rent_units );
+                    $rent_units = get_commercial_price_units( );
+                    $rent .= ' ' . esc_html( isset( $rent_units[$this->_rent_units] ) ? $rent_units[$this->_rent_units] : $this->_rent_units );
                 }
             }
         }
